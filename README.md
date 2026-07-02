@@ -6,7 +6,9 @@ Block-Relief is a prototype framework for transparent, priority-aware flood reli
 
 - **Victim Verification:** Multi-layer anti-fraud verification against a synthetic National ID database.
 - **Fuzzy AHP Scoring:** Multi-criteria decision model for prioritizing aid based on flood severity, poverty index, house type, and more.
-- **Blockchain Distribution:** Smart contract-based fund release with a pull-based claim model and reserve pool management.
+- **Blockchain Distribution:** Admin-triggered smart contract fund release with reserve pool management, receipt generation, and SMS notification support.
+- **Hybrid Donation:** Supports both MetaMask ETH donations and simulated wallet-free donations through bKash/Nagad/Rocket/Bank/Card demo channels.
+- **Anonymous Donor Tracking:** Non-wallet donors receive a Donation ID for tracking while the public donor feed remains anonymous.
 - **Fairness Analysis:** Built-in Gini coefficient and Lorenz curve evaluation to measure humanitarian equity.
 - **Research-Ready:** Automated sensitivity analysis and baseline comparisons for academic publication.
 

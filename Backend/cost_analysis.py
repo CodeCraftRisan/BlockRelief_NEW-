@@ -34,8 +34,9 @@ GANACHE_DEPLOY_GAS      = 1_923_440    # same contract → same gas
 GANACHE_AVG_REGISTER    = 145_161      # avg per registerVictim()
 GANACHE_TOTAL_REGISTER  = 14_516_101   # 100 victims
 GANACHE_GAS_PRICE_GWEI  = 20           # Ganache default
-GANACHE_DISTRIBUTE_GAS  = 150_000      # finalizeDistribution() estimate
-GANACHE_CLAIM_GAS       = 65_000       # claimRelief() avg estimate
+GANACHE_DISTRIBUTE_BASE_GAS = 150_000  # finalizeDistribution() base estimate
+GANACHE_PAYOUT_PER_VICTIM_GAS = 65_000 # per-victim admin payout estimate
+GANACHE_DISTRIBUTE_GAS = GANACHE_DISTRIBUTE_BASE_GAS + (GANACHE_PAYOUT_PER_VICTIM_GAS * 100)
 
 # ── Sepolia (Etherscan — Jun 01, 2026) ──
 SEPOLIA_DEPLOY_GAS      = 1_923_440    # ACTUAL from screenshot

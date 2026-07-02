@@ -73,8 +73,7 @@ Slither identified potential reentrancy-eth findings in the distribution logic. 
 
 The Block-Relief v2 contract included a noReentrant mutex modifier on all public distribution functions, which provides effective runtime protection against reentrancy. However, the ordering of operations did not fully conform to the Checks-Effects-Interactions (CEI) pattern recommended by the Ethereum security community \[2\].
 
-In the v3 contract, the CEI pattern was strictly applied. Specifically:
-- In claimRelief(): v.isPaid, v.reliefAmount, and totalDistributed are all updated before the external payable call.
+In the updated contract, a reentrancy guard is applied to admin-triggered fund distribution. Each victim payment is validated, recorded, transferred, and emits a `FundReleased` event; if any payment fails, the whole transaction reverts so no victim is falsely marked as paid.
 
 The residual reentrancy-eth findings (if flagged by Slither) are due to its static analysis limitation: it flags all external calls regardless of the surrounding guard modifiers. The noReentrant mutex prevents any re-entrant call from succeeding at runtime, as the locked state variable remains true throughout the entire transaction.
 
@@ -97,7 +96,7 @@ The following lower-severity findings were identified and addressed or acknowled
 
 Table summarizing code-level changes made between the v2 and v3 contracts in response to Slither findings:
 
-- **CEI Pattern:** claimRelief() updated to state update -> then ETH transfer.
+- **Admin Payout Guard:** finalizeDistribution() uses a non-reentrant admin-triggered payout flow and reverts on failed victim transfer.
 - **Compiler Version:** Upgraded to pragma solidity ^0.8.20.
 - **Immutability:** State variable 'admin' declared as address public immutable.
 - **Duplicate Protection:** Added 'registeredIdentity' mapping to prevent multiple registrations for the same identity hash.

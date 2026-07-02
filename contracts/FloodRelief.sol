@@ -8,13 +8,16 @@ pragma solidity ^0.8.20;
  *
  *  FIXES vs v2 (Slither report dated 2026):
  *
- *   [HIGH-1 FIXED]  Reentrancy in distribution functions:
- *                   Applied Checks-Effects-Interactions pattern.
- *                   State updates occur before external ETH transfers.
+ *   [PROJECT FLOW]  Admin-controlled payout model:
+ *                   finalizeDistribution() now sends each verified
+ *                   victim's allocatedAmount directly to the registered
+ *                   wallet and emits FundReleased for backend receipt/SMS.
+ *                   Victims do NOT request funds themselves.
  *
- *   [HIGH-2 FIXED]  Reentrancy in distributeBatch() / autoDistribute():
- *                   v.reliefAmount, v.isPaid, totalDistributed all
- *                   updated BEFORE payable call.
+ *   [HIGH-1 FIXED]  Reentrancy in distribution functions:
+ *                   noReentrant guard is applied to ETH-sending functions.
+ *                   Failed victim payment reverts the whole distribution,
+ *                   so no victim is falsely marked as paid.
  *
  *   [LOW FIXED]     pragma ^0.8.19 → ^0.8.20 (no known severe bugs)
  *
@@ -22,8 +25,9 @@ pragma solidity ^0.8.20;
  *
  *   [INFO]          reserve pool logic preserves excess donations.
  *
- *   [INFO]          calls-loop: intentional design — each victim
- *                   transfer is atomic; failure is non-blocking.
+ *   [INFO]          calls-loop: intentional admin distribution design.
+ *                   If any payment fails, the transaction reverts and
+ *                   accounting remains consistent.
  *
  *   [INFO]          donorIndex == 0: intentional 1-based mapping.
  *
@@ -86,6 +90,7 @@ contract FloodRelief {
     mapping(uint256 => Victim) public victims;
     mapping(address => uint256) public donorIndex;  // 1-based; 0 = not registered
     mapping(bytes32 => bool)    public registeredIdentity; // [FIX-HIGH] Duplicate protection
+    mapping(bytes32 => bool)    public recordedDonation;   // Simulated donation reference protection
     Donor[]        public donors;
 
     // ============================================================
@@ -93,6 +98,7 @@ contract FloodRelief {
     // ============================================================
 
     event DonationReceived(address indexed donor, uint256 amount, uint256 ticketNumber, uint256 totalDonated);
+    event SimulatedDonationReceived(bytes32 indexed donationIdHash, uint256 amountBDT, uint256 amountWei, uint8 paymentMethod, uint256 ticketNumber, uint256 totalDonated);
     event VictimRegistered(uint256 indexed victimId, bytes32 identityHash, uint256 score, uint256 allocatedAmount, address wallet);
     event FundReleased(uint256 indexed victimId, uint256 amount, address wallet);
     event DistributionFinalized(uint256 victimPool, uint256 reservePool);
@@ -165,31 +171,65 @@ contract FloodRelief {
     //  SECTION 8 : DONATE
     // ============================================================
 
-    function donate() public payable {
-        require(msg.value > 0,    "Donation must be > 0");
-        require(!isDistributed,   "Distribution already done");
+    function _recordDonation(address donor, uint256 amount) internal returns (uint256 ticket) {
+        require(amount > 0,      "Donation must be > 0");
+        require(!isDistributed,  "Distribution already done");
 
-        totalDonated += msg.value;
+        totalDonated += amount;
 
-        uint256 ticket;
-        if (donorIndex[msg.sender] == 0) {
+        if (donorIndex[donor] == 0) {
             // [INFO] donorIndex == 0 check is intentional (1-based mapping)
             donors.push(Donor({
-                donorAddress: msg.sender,
-                totalAmount:  msg.value,
+                donorAddress: donor,
+                totalAmount:  amount,
                 ticketNumber: donors.length + 1,
                 donatedAt:    block.timestamp
             }));
-            donorIndex[msg.sender] = donors.length;
+            donorIndex[donor] = donors.length;
             ticket = donors.length;
         } else {
-            uint256 idx = donorIndex[msg.sender] - 1;
-            donors[idx].totalAmount += msg.value;
+            uint256 idx = donorIndex[donor] - 1;
+            donors[idx].totalAmount += amount;
             donors[idx].donatedAt   = block.timestamp;
             ticket = donors[idx].ticketNumber;
         }
 
-        emit DonationReceived(msg.sender, msg.value, ticket, totalDonated);
+        emit DonationReceived(donor, amount, ticket, totalDonated);
+    }
+
+    function donate() public payable {
+        _recordDonation(msg.sender, msg.value);
+    }
+
+    /**
+     * Non-wallet donor donation record.
+     * Backend payment simulator sends equivalent native coin/ETH to this function
+     * and stores only the hash of the Donation Tracking ID on-chain.
+     * paymentMethod codes are handled by backend/frontend:
+     * 1=bKash Simulation, 2=Nagad Simulation, 3=Rocket Simulation,
+     * 4=Bank/Card Simulation.
+     */
+    function donateWithReference(
+        bytes32 donationIdHash,
+        uint256 amountBDT,
+        uint8 paymentMethod
+    ) external payable returns (uint256 ticket) {
+        require(donationIdHash != bytes32(0), "Invalid donation ref");
+        require(!recordedDonation[donationIdHash], "Donation ref already used");
+        require(amountBDT > 0, "Amount BDT must be > 0");
+        require(paymentMethod >= 1 && paymentMethod <= 4, "Invalid payment method");
+
+        recordedDonation[donationIdHash] = true;
+        ticket = _recordDonation(msg.sender, msg.value);
+
+        emit SimulatedDonationReceived(
+            donationIdHash,
+            amountBDT,
+            msg.value,
+            paymentMethod,
+            ticket,
+            totalDonated
+        );
     }
 
     receive() external payable {
@@ -197,49 +237,75 @@ contract FloodRelief {
     }
 
     // ============================================================
-    //  SECTION 9 : PULL PAYMENT MODEL (Recommended for Research)
+    //  SECTION 9 : ADMIN-CONTROLLED DISTRIBUTION
     // ============================================================
 
     /**
-     * Finalizes the fund pool and locks the distribution phase.
-     * Separates the reserve pool from the victim pool.
+     * Admin finalizes distribution and sends each victim's allocatedAmount
+     * directly to the registered wallet. This matches the project flow:
+     * donor -> contract -> admin distribution -> victim account/wallet.
+     *
+     * FundReleased is emitted for every successful victim payment so the
+     * backend event listener can credit the bank/MFS simulator, generate
+     * receipts, and send SMS notifications.
      */
-    function finalizeDistribution() external onlyAdmin {
+    function finalizeDistribution() external onlyAdmin noReentrant {
         require(totalDonated >= targetFund, "Target fund not reached");
         require(!isDistributed,             "Already finalized");
+        require(victimCount > 0,            "No victims registered");
+
+        uint256 bal = address(this).balance;
+        uint256 initialReserve = bal > targetFund ? bal - targetFund : 0;
+        uint256 availableForVictims = bal - initialReserve;
+        uint256 totalAllocated = 0;
+        uint256 batchPaid = 0;
+
+        for (uint256 i = 1; i <= victimCount; i++) {
+            Victim storage v0 = victims[i];
+            require(v0.isRegistered, "Victim not registered");
+            require(!v0.isPaid,      "Already paid");
+            require(v0.allocatedAmount > 0, "No relief allocated");
+            totalAllocated += v0.allocatedAmount;
+        }
+        require(totalAllocated > 0, "No relief allocated");
+
+        bool scaleDown = totalAllocated > availableForVictims;
 
         isDistributed = true;
-        uint256 bal   = address(this).balance;
-        reservePool   = bal > targetFund ? bal - targetFund : 0;
-        victimPool    = bal - reservePool;
+        distributionFinalized = true;
+
+        for (uint256 i = 1; i <= victimCount; i++) {
+            Victim storage v = victims[i];
+
+            uint256 amount;
+            if (scaleDown) {
+                // If the admin set a smaller test target than the full off-chain allocation,
+                // distribute the available victim pool proportionally instead of reverting.
+                amount = (i == victimCount)
+                    ? (availableForVictims - batchPaid)
+                    : (availableForVictims * v.allocatedAmount) / totalAllocated;
+            } else {
+                amount = v.allocatedAmount;
+            }
+            require(amount > 0, "Calculated payment is zero");
+
+            batchPaid += amount;
+            require(batchPaid <= availableForVictims, "Insufficient victim pool");
+
+            v.isPaid = true;
+            v.reliefAmount = amount;
+            totalDistributed += amount;
+
+            (bool ok, ) = payable(v.walletAddress).call{value: amount}("");
+            require(ok, "Payment failed");
+
+            emit FundReleased(i, amount, v.walletAddress);
+        }
+
+        victimPool = batchPaid;
+        reservePool = initialReserve + (availableForVictims - batchPaid);
 
         emit DistributionFinalized(victimPool, reservePool);
-    }
-
-    /**
-     * Pull Payment: Victims claim their own relief.
-     * This avoids gas limit issues in loops and improves accounting.
-     */
-    function claimRelief(uint256 victimId) external noReentrant {
-        require(isDistributed, "Distribution not finalized");
-        require(victimId > 0 && victimId <= victimCount, "Invalid victim ID");
-
-        Victim storage v = victims[victimId];
-        require(v.walletAddress == msg.sender, "Only victim wallet can claim");
-        require(!v.isPaid,                     "Already paid");
-
-        uint256 amount = v.allocatedAmount;
-        require(amount > 0, "No relief allocated");
-
-        // [FIX-HIGH] Checks-Effects-Interactions
-        v.isPaid = true;
-        v.reliefAmount = amount;
-        totalDistributed += amount;
-
-        (bool ok, ) = payable(msg.sender).call{value: amount}("");
-        require(ok, "Claim transfer failed");
-
-        emit FundReleased(victimId, amount, msg.sender);
     }
 
     // ============================================================

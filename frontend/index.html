@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Block-Relief — বন্যা ত্রাণ সহায়তা বিতরণ ব্যবস্থা</title>
-  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -410,6 +410,322 @@
       font-size: 11px;
     }
 
+    .donation-hero-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid rgba(94,234,212,0.22);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(45,212,191,0.18), transparent 28%),
+        linear-gradient(135deg, rgba(34,50,78,0.95), rgba(24,38,61,0.88));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .donation-total-pill {
+      min-width: 210px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(20,184,166,0.13);
+      border: 1px solid rgba(94,234,212,0.25);
+      text-align: right;
+    }
+    .donation-total-pill span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 24px;
+      color: var(--teal2);
+      margin-bottom: 4px;
+    }
+    .donation-total-pill small { color: var(--text3); font-size: 11px; }
+
+    .donation-mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      padding: 7px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+    }
+    .donation-mode-switch button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: var(--sans);
+      color: var(--text2);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s;
+      font-weight: 600;
+    }
+    .donation-mode-switch button.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(20,184,166,0.92));
+      box-shadow: 0 12px 24px rgba(20,184,166,0.16);
+    }
+
+    .donation-amount-input {
+      font-family: var(--mono);
+      font-size: 20px !important;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quick-amounts button, .saved-id-chip {
+      border: 1px solid var(--border2);
+      background: rgba(255,255,255,0.03);
+      color: var(--accent2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 12px;
+      transition: all .2s;
+      margin: 0 6px 8px 0;
+    }
+    .quick-amounts button:hover, .saved-id-chip:hover {
+      background: rgba(59,130,246,0.12);
+      transform: translateY(-1px);
+    }
+
+    .payment-method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+    }
+    .payment-method-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+      color: var(--text2);
+      cursor: pointer;
+      font-family: var(--sans);
+      text-align: left;
+      transition: all .22s;
+    }
+    .payment-method-card:hover {
+      border-color: var(--border2);
+      background: rgba(255,255,255,0.055);
+    }
+    .payment-method-card.active {
+      border-color: var(--method-color);
+      background: rgba(20,184,166,0.10);
+      box-shadow: 0 0 0 1px rgba(94,234,212,0.10);
+      color: #fff;
+    }
+    .pm-emoji { font-size: 22px; }
+
+    .receipt-card {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(94,234,212,0.22);
+      background: linear-gradient(180deg, rgba(20,184,166,0.12), rgba(59,130,246,0.08));
+    }
+    .receipt-head, .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .receipt-head {
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--teal2);
+    }
+    .receipt-head button {
+      border: 1px solid rgba(94,234,212,0.25);
+      background: rgba(94,234,212,0.10);
+      color: var(--teal2);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .receipt-row {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(147,197,253,0.08);
+      font-size: 13px;
+    }
+    .receipt-row span { color: var(--text3); }
+    .receipt-row strong { color: var(--text); font-family: var(--mono); text-align: right; }
+
+    .channel-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+    }
+    .channel-chip {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+    }
+    .channel-chip strong { display:block; color: var(--teal2); font-family: var(--mono); margin-bottom: 4px; }
+    .channel-chip span { font-size: 11px; color: var(--text3); }
+
+    .anonymous-feed { display: grid; gap: 9px; }
+    .anon-feed-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(147,197,253,0.08);
+    }
+    .anon-feed-item strong { display:block; font-family: var(--mono); color: var(--accent2); font-size: 12px; }
+    .anon-feed-item span { display:block; color: var(--text3); font-size: 11px; margin-top: 3px; }
+    .anon-feed-item b { color: var(--teal2); font-family: var(--mono); }
+
+    .gateway-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(7,12,24,0.72);
+      backdrop-filter: blur(10px);
+      animation: fadeIn .2s ease;
+    }
+    .gateway-modal {
+      width: min(920px, 100%);
+      max-height: min(92vh, 760px);
+      overflow: auto;
+      border-radius: 24px;
+      border: 1px solid rgba(147,197,253,0.18);
+      background:
+        radial-gradient(circle at top right, rgba(94,234,212,0.18), transparent 30%),
+        linear-gradient(180deg, rgba(34,50,78,0.98), rgba(20,31,50,0.98));
+      box-shadow: 0 26px 70px rgba(0,0,0,0.42);
+      padding: 22px;
+    }
+    .gateway-modal-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .gateway-brand { font-size: 20px; font-weight: 800; color: #fff; }
+    .gateway-brand span { font-size: 26px; vertical-align: middle; }
+    .gateway-close {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border2);
+      background: rgba(255,255,255,0.04); color: var(--text); cursor: pointer; font-size: 22px;
+    }
+    .gateway-body-grid { display: grid; grid-template-columns: 310px 1fr; gap: 22px; align-items: start; }
+    .gateway-phone-card {
+      border-radius: 28px;
+      padding: 12px;
+      background: linear-gradient(180deg, #101827, #0b1220);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.03), 0 18px 34px rgba(0,0,0,0.28);
+    }
+    .fake-phone-speaker { width: 64px; height: 5px; background: rgba(255,255,255,0.18); border-radius: 99px; margin: 0 auto 10px; }
+    .fake-phone-screen {
+      min-height: 430px;
+      border-radius: 22px;
+      padding: 22px 16px;
+      background: radial-gradient(circle at top, rgba(94,234,212,0.18), #121c2e 58%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .gateway-logo-big { font-size: 48px; margin: 10px 0; }
+    .gateway-merchant { color: var(--text2); font-weight: 600; margin-bottom: 8px; }
+    .gateway-amount { font-family: var(--mono); color: #fff; font-size: 34px; font-weight: 800; margin: 8px 0 4px; }
+    .gateway-ref-mini { font-family: var(--mono); color: var(--accent2); font-size: 12px; margin-bottom: 18px; }
+    .fake-qr {
+      width: 160px; height: 160px; border-radius: 18px; background: #f8fbff; color: #0f172a;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: var(--mono); font-weight: 900; font-size: 28px;
+      background-image:
+        linear-gradient(90deg, rgba(15,23,42,.12) 12px, transparent 12px),
+        linear-gradient(rgba(15,23,42,.12) 12px, transparent 12px);
+      background-size: 28px 28px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.20);
+    }
+    .fake-qr small { font-size: 10px; margin-top: 8px; background: #fff; padding: 4px 6px; border-radius: 99px; }
+    .demo-otp-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px dashed rgba(94,234,212,0.38); background: rgba(94,234,212,0.08);
+      border-radius: 14px; padding: 13px 14px; color: var(--text2);
+    }
+    .demo-otp-banner strong { font-family: var(--mono); color: var(--teal2); font-size: 22px; letter-spacing: .18em; }
+    .demo-otp-banner button {
+      border: 1px solid rgba(94,234,212,0.28);
+      background: rgba(94,234,212,0.10);
+      color: var(--teal2);
+      border-radius: 999px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .simulated-sms-inbox {
+      border-radius: 16px;
+      border: 1px solid rgba(147,197,253,0.14);
+      background: rgba(15,23,42,0.28);
+      padding: 14px;
+    }
+    .sms-inbox-title { font-weight: 700; color: var(--accent2); margin-bottom: 10px; }
+    .sms-bubble {
+      border-radius: 16px 16px 16px 4px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 14px;
+      color: var(--text2);
+    }
+    .sms-sender { font-size: 11px; color: var(--teal2); margin-bottom: 8px; font-weight: 700; }
+    .sms-bubble pre {
+      white-space: pre-wrap;
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--text2);
+      margin: 0;
+    }
+    .gateway-steps { display: grid; gap: 10px; margin-top: 16px; }
+    .gateway-steps div {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); color: var(--text3); font-size: 13px;
+    }
+    .gateway-steps div.done { border-color: rgba(34,197,94,0.35); color: #86efac; background: rgba(34,197,94,0.10); }
+    .gateway-success { text-align: center; max-width: 620px; margin: 0 auto; padding: 12px 0 4px; }
+    .success-badge {
+      width: 70px; height: 70px; margin: 0 auto 14px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900;
+      color: #052e2b; background: linear-gradient(135deg, #5eead4, #22c55e);
+      box-shadow: 0 0 28px rgba(94,234,212,0.28);
+    }
+
+    @media (max-width: 860px) {
+      .gateway-body-grid { grid-template-columns: 1fr; }
+      .gateway-phone-card { max-width: 310px; margin: 0 auto; }
+      .donation-hero-panel { flex-direction: column; align-items: stretch; }
+      .donation-total-pill { text-align: left; min-width: 0; }
+    }
+
     @media (max-width: 768px) {
       .portal-grid { grid-template-columns: 1fr; max-width: 340px; }
       .sidebar { display: none; }
@@ -428,7 +744,7 @@
 <body>
 <div id="root"></div>
 
-<script type="text/babel">
+<script type="text/babel" data-presets="react">
 const { useState, useEffect, useRef, useCallback, createContext, useContext } = React;
 
 // ============================================================
@@ -1021,7 +1337,7 @@ function useLang() {
 const CONFIG = {
   GANACHE_URL: "http://127.0.0.1:7545",
   CHAIN_ID: 1337,
-  CONTRACT_ADDRESS: "0x12d63E12BF3bdAfb9D61c48126397DB253219f4D",
+  CONTRACT_ADDRESS: "0xCcAFDB52A8D436619F8F639EB7Ad8D08C1B96E56",
   PYTHON_API: "http://127.0.0.1:5000",
   ETH_TO_BDT: 100000,
 };
@@ -1029,79 +1345,768 @@ const CONFIG = {
 // ============================================================
 //  ABI
 // ============================================================
-const ABI = [
+const ABI =[
   {
-    "inputs": [{"internalType": "uint256","name": "targetFundInWei","type": "uint256"}],
-    "stateMutability": "nonpayable","type": "constructor"
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "targetFundInWei",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
   },
   {
     "anonymous": false,
-    "inputs": [{"indexed": false,"internalType": "uint256","name": "victimPool","type": "uint256"},{"indexed": false,"internalType": "uint256","name": "reservePool","type": "uint256"}],
-    "name": "DistributionFinalized","type": "event"
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "victimPool",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "reservePool",
+        "type": "uint256"
+      }
+    ],
+    "name": "DistributionFinalized",
+    "type": "event"
   },
-  {"inputs": [],"name": "finalizeDistribution","outputs": [],"stateMutability": "nonpayable","type": "function"},
-  {"inputs": [{"internalType": "uint256","name": "victimId","type": "uint256"}],"name": "claimRelief","outputs": [],"stateMutability": "nonpayable","type": "function"},
-  {"inputs": [],"name": "donate","outputs": [],"stateMutability": "payable","type": "function"},
+  {
+    "inputs": [],
+    "name": "donate",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "donationIdHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amountBDT",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint8",
+        "name": "paymentMethod",
+        "type": "uint8"
+      }
+    ],
+    "name": "donateWithReference",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "ticket",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "payable",
+    "type": "function"
+  },
   {
     "anonymous": false,
-    "inputs": [{"indexed": true,"internalType": "address","name": "donor","type": "address"},{"indexed": false,"internalType": "uint256","name": "amount","type": "uint256"},{"indexed": false,"internalType": "uint256","name": "ticketNumber","type": "uint256"},{"indexed": false,"internalType": "uint256","name": "totalDonated","type": "uint256"}],
-    "name": "DonationReceived","type": "event"
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "donor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "ticketNumber",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "totalDonated",
+        "type": "uint256"
+      }
+    ],
+    "name": "DonationReceived",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "finalizeDistribution",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
     "anonymous": false,
-    "inputs": [{"indexed": true,"internalType": "uint256","name": "victimId","type": "uint256"},{"indexed": false,"internalType": "uint256","name": "amount","type": "uint256"},{"indexed": false,"internalType": "address","name": "wallet","type": "address"}],
-    "name": "FundReleased","type": "event"
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "victimId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      }
+    ],
+    "name": "FundReleased",
+    "type": "event"
   },
   {
-    "inputs": [{"internalType": "bytes32","name": "identityHash","type": "bytes32"},{"internalType": "uint256","name": "score","type": "uint256"},{"internalType": "uint256","name": "allocatedAmount","type": "uint256"},{"internalType": "address","name": "wallet","type": "address"}],
-    "name": "registerVictim","outputs": [],"stateMutability": "nonpayable","type": "function"
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "identityHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "score",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "allocatedAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      }
+    ],
+    "name": "registerVictim",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
   {
     "anonymous": false,
-    "inputs": [{"indexed": true,"internalType": "address","name": "receiver","type": "address"},{"indexed": false,"internalType": "uint256","name": "amount","type": "uint256"}],
-    "name": "ReserveWithdrawn","type": "event"
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "receiver",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "ReserveWithdrawn",
+    "type": "event"
   },
   {
     "anonymous": false,
-    "inputs": [{"indexed": false,"internalType": "uint256","name": "newTarget","type": "uint256"}],
-    "name": "TargetFundUpdated","type": "event"
-  },
-  {
-    "inputs": [{"internalType": "uint256","name": "newTargetInWei","type": "uint256"}],
-    "name": "updateTargetFund","outputs": [],"stateMutability": "nonpayable","type": "function"
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "donationIdHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amountBDT",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amountWei",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "paymentMethod",
+        "type": "uint8"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "ticketNumber",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "totalDonated",
+        "type": "uint256"
+      }
+    ],
+    "name": "SimulatedDonationReceived",
+    "type": "event"
   },
   {
     "anonymous": false,
-    "inputs": [{"indexed": true,"internalType": "uint256","name": "victimId","type": "uint256"},{"indexed": false,"internalType": "bytes32","name": "identityHash","type": "bytes32"},{"indexed": false,"internalType": "uint256","name": "score","type": "uint256"},{"indexed": false,"internalType": "address","name": "wallet","type": "address"}],
-    "name": "VictimRegistered","type": "event"
+    "inputs": [
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "newTarget",
+        "type": "uint256"
+      }
+    ],
+    "name": "TargetFundUpdated",
+    "type": "event"
   },
   {
-    "inputs": [{"internalType": "address payable","name": "receiver","type": "address"}],
-    "name": "withdrawReserve","outputs": [],"stateMutability": "nonpayable","type": "function"
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "newTargetInWei",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateTargetFund",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
   },
-  {"stateMutability": "payable","type": "receive"},
-  {"inputs": [],"name": "admin","outputs": [{"internalType": "address","name": "","type": "address"}],"stateMutability": "view","type": "function"},
-  {"inputs": [{"internalType": "address","name": "","type": "address"}],"name": "donorIndex","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [{"internalType": "uint256","name": "","type": "uint256"}],"name": "donors","outputs": [{"internalType": "address","name": "donorAddress","type": "address"},{"internalType": "uint256","name": "totalAmount","type": "uint256"},{"internalType": "uint256","name": "ticketNumber","type": "uint256"},{"internalType": "uint256","name": "donatedAt","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "getContractBalance","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "getDistributionProgress","outputs": [{"internalType": "uint256","name": "paidVictims","type": "uint256"},{"internalType": "uint256","name": "totalVictims","type": "uint256"},{"internalType": "uint256","name": "weiDistributed","type": "uint256"},{"internalType": "bool","name": "allDone","type": "bool"}],"stateMutability": "view","type": "function"},
-  {"inputs": [{"internalType": "uint256","name": "index","type": "uint256"}],"name": "getDonor","outputs": [{"internalType": "address","name": "donorAddress","type": "address"},{"internalType": "uint256","name": "totalAmount","type": "uint256"},{"internalType": "uint256","name": "ticketNumber","type": "uint256"},{"internalType": "uint256","name": "donatedAt","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "getDonorCount","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "getFundProgress","outputs": [{"internalType": "uint256","name": "collected","type": "uint256"},{"internalType": "uint256","name": "target","type": "uint256"},{"internalType": "uint256","name": "percent","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "getMyTicket","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "getReserveBalance","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [{"internalType": "uint256","name": "id","type": "uint256"}],"name": "getVictim","outputs": [{"internalType": "uint256","name": "vid","type": "uint256"},{"internalType": "bytes32","name": "identityHash","type": "bytes32"},{"internalType": "uint256","name": "score","type": "uint256"},{"internalType": "uint256","name": "reliefAmount","type": "uint256"},{"internalType": "address","name": "wallet","type": "address"},{"internalType": "bool","name": "isPaid","type": "bool"}],"stateMutability": "view","type": "function"},
-  {"inputs": [{"internalType": "address","name": "user","type": "address"}],"name": "isAdmin","outputs": [{"internalType": "bool","name": "","type": "bool"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "isDistributed","outputs": [{"internalType": "bool","name": "","type": "bool"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "lastDistributedId","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "reservePool","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "targetFund","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "totalDistributed","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "totalDonated","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "totalScore","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "victimCount","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [],"name": "victimPool","outputs": [{"internalType": "uint256","name": "","type": "uint256"}],"stateMutability": "view","type": "function"},
-  {"inputs": [{"internalType": "uint256","name": "","type": "uint256"}],"name": "victims","outputs": [{"internalType": "uint256","name": "id","type": "uint256"},{"internalType": "bytes32","name": "identityHash","type": "bytes32"},{"internalType": "uint256","name": "score","type": "uint256"},{"internalType": "uint256","name": "reliefAmount","type": "uint256"},{"internalType": "address","name": "walletAddress","type": "address"},{"internalType": "bool","name": "isRegistered","type": "bool"},{"internalType": "bool","name": "isPaid","type": "bool"}],"stateMutability": "view","type": "function"}
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "victimId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "identityHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "score",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "allocatedAmount",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      }
+    ],
+    "name": "VictimRegistered",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address payable",
+        "name": "receiver",
+        "type": "address"
+      }
+    ],
+    "name": "withdrawReserve",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "stateMutability": "payable",
+    "type": "receive"
+  },
+  {
+    "inputs": [],
+    "name": "admin",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "distributionFinalized",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "donorIndex",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "donors",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "donorAddress",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "ticketNumber",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "donatedAt",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getContractBalance",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getDistributionProgress",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "totalVictims",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "weiDistributed",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "isFinalized",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "index",
+        "type": "uint256"
+      }
+    ],
+    "name": "getDonor",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "donorAddress",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "ticketNumber",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "donatedAt",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getDonorCount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getFundProgress",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "collected",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "target",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "percent",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getMyTicket",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getReserveBalance",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "getVictim",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "vid",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "identityHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "score",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "allocatedAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "reliefAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "wallet",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "isPaid",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+      }
+    ],
+    "name": "isAdmin",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "isDistributed",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "name": "recordedDonation",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registeredIdentity",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "reservePool",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "targetFund",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalDistributed",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalDonated",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "victimCount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "victimPool",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "victims",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "identityHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "score",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "allocatedAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "reliefAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "walletAddress",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "isRegistered",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "isPaid",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
 ];
 
 // ============================================================
@@ -1333,6 +2338,56 @@ function LandingPage({ onNavigate }) {
     </div>
   );
 }
+function SimulatedDonationPanel() {
+  const { lang } = useLang();
+  const [rows, setRows] = useState([]);
+  const [summary, setSummary] = useState(null);
+  const title = lang === 'bn' ? 'সিমুলেটেড non-wallet অনুদান' : 'Simulated Non-Wallet Donations';
+  const sub = lang === 'bn' ? 'bKash/Nagad/Rocket/Bank/Card simulation — public list anonymous' : 'bKash/Nagad/Rocket/Bank/Card simulation — public list is anonymous';
+
+  useEffect(() => {
+    Promise.all([
+      fetch(`${CONFIG.PYTHON_API}/api/donations?limit=20`),
+      fetch(`${CONFIG.PYTHON_API}/api/donation_summary`),
+    ]).then(async ([listRes, sumRes]) => {
+      if (listRes.ok) setRows(await listRes.json());
+      if (sumRes.ok) setSummary(await sumRes.json());
+    }).catch(() => {});
+  }, []);
+
+  return (
+    <div className="card mt-16">
+      <div className="flex-between mb-16">
+        <div>
+          <div style={{fontWeight:600}}>{title}</div>
+          <div className="text-xs text-dim mt-8">{sub}</div>
+        </div>
+        <div className="badge badge-green">৳{Number(summary?.total_bdt || 0).toLocaleString()}</div>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Public ID</th><th>Method</th><th>Amount</th><th>ETH Eq.</th><th>Status</th><th>Time</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((d, i) => (
+              <tr key={i}>
+                <td className="text-mono text-accent">{d.Public_ID}</td>
+                <td>{d.Payment_Method}</td>
+                <td className="text-mono text-teal">৳{Number(d.Amount_BDT || 0).toLocaleString()}</td>
+                <td className="text-mono">{Number(d.Amount_ETH || 0).toFixed(6)}</td>
+                <td><span className="badge badge-green">{d.Status}</span></td>
+                <td className="text-xs text-dim">{d.Timestamp}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length === 0 && <div style={{padding:'28px', textAlign:'center', color:'var(--text3)'}}>No simulated donations yet</div>}
+      </div>
+    </div>
+  );
+}
+
 // ============================================================
 //  ADMIN DASHBOARD
 // ============================================================
@@ -1367,8 +2422,8 @@ function AdminDashboard({ showToast }) {
       const vs = [];
       for (let i = 1; i <= Math.min(vCount.toNumber(), 20); i++) {
         try {
-          const [vid, hash, score, relief, wallet, isPaid] = await contract.getVictim(i);
-          vs.push({ vid: vid.toNumber(), hash, score: score.toNumber() / 100, relief, wallet, isPaid });
+          const [vid, hash, score, allocatedAmount, relief, wallet, isPaid] = await contract.getVictim(i);
+          vs.push({ vid: vid.toNumber(), hash, score: score.toNumber() / 100, allocatedAmount, relief, wallet, isPaid });
         } catch {}
       }
       setVictims(vs);
@@ -1408,8 +2463,24 @@ function AdminDashboard({ showToast }) {
     if (isConnected) { loadStats(); loadBackendData(); }
   }, [isConnected]);
 
+  const getTxErrorMessage = (e) => {
+    const raw = e?.reason || e?.data?.message || e?.error?.message || e?.message || 'Transaction failed';
+    return String(raw)
+      .replace('execution reverted: ', '')
+      .replace('VM Exception while processing transaction: revert ', '')
+      .replace('Internal JSON-RPC error.', 'Transaction failed. Please check target, registered recipients, admin wallet, and contract balance.');
+  };
+
   const handleDistribute = async () => {
     if (!contract) return;
+    if (!stats || Number(stats.pct ?? 0) < 100) {
+      showToast(`${t.targetNotReached} (${stats?.pct ?? 0}%)`, "error");
+      return;
+    }
+    if (!stats?.vCount) {
+      showToast(t.noRecipientsYet, "error");
+      return;
+    }
     setDistributing(true);
     try {
       const tx = await contract.finalizeDistribution();
@@ -1418,7 +2489,7 @@ function AdminDashboard({ showToast }) {
       showToast(t.distSuccess, "success");
       loadStats();
     } catch (e) {
-      showToast(e.reason || e.message, "error");
+      showToast(getTxErrorMessage(e), "error");
     }
     setDistributing(false);
   };
@@ -1612,22 +2683,26 @@ function AdminDashboard({ showToast }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {victims.map(v => (
-                      <tr key={v.vid}>
-                        <td className="text-mono" style={{color:'var(--accent2)'}}>#{v.vid}</td>
-                        <td><span className="hash">{v.hash.slice(0,14)}...</span></td>
-                        <td className="text-mono">{v.score.toFixed(2)}</td>
-                        <td className="text-mono">{fmtETH(v.relief)}</td>
-                        <td className="text-mono text-teal">{fmtBDT(v.relief)}</td>
-                        <td className="text-mono">{shortAddr(v.wallet)}</td>
-                        <td>
-                          {v.isPaid
-                            ? <span className="badge badge-green">{t.paidLabel}</span>
-                            : <span className="badge badge-amber">{t.pending}</span>
-                          }
-                        </td>
-                      </tr>
-                    ))}
+                    {victims.map(v => {
+                      const displayAmount = (v.relief && !v.relief.isZero?.()) ? v.relief : v.allocatedAmount;
+                      const isPaidByAdmin = v.isPaid;
+                      return (
+                        <tr key={v.vid}>
+                          <td className="text-mono" style={{color:'var(--accent2)'}}>#{v.vid}</td>
+                          <td><span className="hash">{v.hash.slice(0,14)}...</span></td>
+                          <td className="text-mono">{v.score.toFixed(2)}</td>
+                          <td className="text-mono">{fmtETH(displayAmount)}</td>
+                          <td className="text-mono text-teal">{fmtBDT(displayAmount)}</td>
+                          <td className="text-mono">{shortAddr(v.wallet)}</td>
+                          <td>
+                            {isPaidByAdmin
+                              ? <span className="badge badge-green">{t.paidLabel}</span>
+                              : <span className="badge badge-amber">{t.pending}</span>
+                            }
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
                 {victims.length === 0 && (
@@ -1682,6 +2757,7 @@ function AdminDashboard({ showToast }) {
                 )}
               </div>
             </div>
+            <SimulatedDonationPanel />
           </div>
         )}
 
@@ -1712,7 +2788,7 @@ function AdminDashboard({ showToast }) {
                     <button
                       className="btn btn-primary"
                       style={{width:'100%'}}
-                      disabled={distributing || !isAdminWallet}
+                      disabled={distributing || !isAdminWallet || !stats || Number(stats.pct ?? 0) < 100 || Number(stats.vCount ?? 0) === 0}
                       onClick={handleDistribute}
                     >
                       {distributing ? <><span className="spinner"/> {t.distributing}</> : t.startDistribution}
@@ -2187,9 +3263,29 @@ function AdminAnalytics({ backendData, stats }) {
 //  DONOR DASHBOARD
 // ============================================================
 function DonorDashboard({ showToast }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { contract, account, isConnected, connect } = useContract();
   const [tab, setTab] = useState('donate');
+  const [donationMode, setDonationMode] = useState('simulated');
+  const [fiatAmt, setFiatAmt] = useState('500');
+  const [paymentMethod, setPaymentMethod] = useState('bkash');
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState('details');
+  const [mobileNumber, setMobileNumber] = useState('');
+  const [generatedOtp, setGeneratedOtp] = useState('');
+  const [enteredOtp, setEnteredOtp] = useState('');
+  const [smsInboxOpen, setSmsInboxOpen] = useState(false);
+  const [otpMessage, setOtpMessage] = useState(null);
+  const [otpLoading, setOtpLoading] = useState(false);
+  const [gatewayRef, setGatewayRef] = useState('');
+  const [checkoutTimer, setCheckoutTimer] = useState(300);
+  const [gatewayProgress, setGatewayProgress] = useState([]);
+  const [simDonating, setSimDonating] = useState(false);
+  const [simReceipt, setSimReceipt] = useState(null);
+  const [donationIdInput, setDonationIdInput] = useState('');
+  const [donationLookup, setDonationLookup] = useState(null);
+  const [donationSummary, setDonationSummary] = useState(null);
+  const [publicDonations, setPublicDonations] = useState([]);
   const [donateAmt, setDonateAmt] = useState('');
   const [donating, setDonating] = useState(false);
   const [stats, setStats] = useState(null);
@@ -2198,18 +3294,209 @@ function DonorDashboard({ showToast }) {
   const [txHistory, setTxHistory] = useState([]);
   const [paidVictims, setPaidVictims] = useState([]);
 
+  const copy = lang === 'bn' ? {
+    walletFreeTitle: 'ওয়ালেট ছাড়াই অনুদান',
+    walletFreeDesc: 'bKash/Nagad/Rocket/Bank/Card সিমুলেশন — MetaMask লাগবে না। Donation ID দিয়ে track করা যাবে।',
+    cryptoTitle: 'MetaMask ETH অনুদান',
+    cryptoDesc: 'যাদের MetaMask আছে তারা সরাসরি smart contract-এ ETH অনুদান দিতে পারবেন।',
+    amountBDT: 'পরিমাণ (BDT)',
+    chooseMethod: 'পেমেন্ট মাধ্যম নির্বাচন করুন',
+    simNote: 'Academic/demo purpose-এর জন্য simulated gateway। কোনো real bKash/Nagad টাকা কাটা হবে না।',
+    continueGateway: 'Gateway Simulation চালু করুন',
+    processing: 'প্রক্রিয়াকরণ চলছে...',
+    receiptTitle: 'Donation Receipt',
+    donationId: 'Donation ID',
+    publicId: 'Public ID',
+    method: 'মাধ্যম',
+    equivalentEth: 'ETH equivalent',
+    anonymous: 'Anonymous donor',
+    trackTitle: 'Donation ID দিয়ে ট্র্যাক করুন',
+    trackDesc: 'MetaMask ছাড়া অনুদান করলে প্রাপ্ত Donation ID এখানে দিয়ে status দেখতে পারবেন।',
+    trackPlaceholder: 'যেমন: BRD-2026-0001',
+    trackBtn: 'Track Donation',
+    notFound: 'এই Donation ID পাওয়া যায়নি।',
+    publicFeed: 'Anonymous Donation Feed',
+    channelSummary: 'Channel Summary',
+    walletOptional: 'Wallet optional',
+    connectForEth: 'ETH অনুদানের জন্য MetaMask connect করুন',
+    noPublicDonations: 'এখনও simulated donation নেই',
+    copied: 'Donation ID copy হয়েছে',
+    savedIds: 'Saved Donation IDs',
+    noSavedIds: 'এই browser-এ কোনো saved Donation ID নেই।',
+    apiHint: 'Flask API চালু আছে কিনা দেখুন।',
+    gatewayCheckout: 'Simulation Checkout',
+    merchant: 'Merchant',
+    merchantName: 'Block-Relief Fund',
+    mobile: 'মোবাইল নম্বর',
+    mobilePlaceholder: '+8801XXXXXXXXX',
+    session: 'Payment session',
+    qrPay: 'QR Pay Simulation',
+    reference: 'Gateway Ref',
+    generateOtp: 'Demo OTP Generate করুন',
+    otp: 'Demo OTP',
+    otpPlaceholder: '৬ সংখ্যার OTP লিখুন',
+    verifyPay: 'Verify & Pay',
+    otpSent: 'Demo OTP simulated SMS inbox-এ পাঠানো হয়েছে',
+    sendPaymentCode: 'Payment Code পাঠান',
+    openSmsInbox: 'Simulated SMS Inbox খুলুন',
+    smsInboxTitle: 'Simulated SMS Inbox',
+    smsInboxHint: 'Real SMS পাঠানো হয়নি — demo OTP এখানে simulated inbox হিসেবে দেখানো হচ্ছে।',
+    codeSentMasked: 'OTP পাঠানো হয়েছে',
+    otpMismatch: 'OTP মিলছে না',
+    invalidMobile: 'সঠিক মোবাইল নম্বর লিখুন',
+    successTitle: 'Payment Successful',
+    downloadReceipt: 'Receipt Download',
+    trackThis: 'Track this donation',
+    close: 'Close',
+    stepOtp: 'OTP verified',
+    stepGateway: 'Gateway payment confirmed',
+    stepChain: 'Blockchain record submitted',
+    stepReceipt: 'Donation receipt generated',
+  } : {
+    walletFreeTitle: 'Donate Without Wallet',
+    walletFreeDesc: 'bKash/Nagad/Rocket/Bank/Card simulation — no MetaMask required. Track with Donation ID.',
+    cryptoTitle: 'MetaMask ETH Donation',
+    cryptoDesc: 'Donors with MetaMask can still donate ETH directly to the smart contract.',
+    amountBDT: 'Amount (BDT)',
+    chooseMethod: 'Choose payment method',
+    simNote: 'Simulated gateway for academic/demo purpose. No real bKash/Nagad money will be charged.',
+    continueGateway: 'Continue to Gateway Simulation',
+    processing: 'Processing...',
+    receiptTitle: 'Donation Receipt',
+    donationId: 'Donation ID',
+    publicId: 'Public ID',
+    method: 'Method',
+    equivalentEth: 'ETH equivalent',
+    anonymous: 'Anonymous donor',
+    trackTitle: 'Track by Donation ID',
+    trackDesc: 'If you donated without MetaMask, enter your Donation ID here to check status.',
+    trackPlaceholder: 'e.g. BRD-2026-0001',
+    trackBtn: 'Track Donation',
+    notFound: 'Donation ID not found.',
+    publicFeed: 'Anonymous Donation Feed',
+    channelSummary: 'Channel Summary',
+    walletOptional: 'Wallet optional',
+    connectForEth: 'Connect MetaMask for ETH donation',
+    noPublicDonations: 'No simulated donations yet',
+    copied: 'Donation ID copied',
+    savedIds: 'Saved Donation IDs',
+    noSavedIds: 'No saved Donation ID in this browser.',
+    apiHint: 'Please make sure Flask API is running.',
+    gatewayCheckout: 'Simulation Checkout',
+    merchant: 'Merchant',
+    merchantName: 'Block-Relief Fund',
+    mobile: 'Mobile Number',
+    mobilePlaceholder: '+8801XXXXXXXXX',
+    session: 'Payment session',
+    qrPay: 'QR Pay Simulation',
+    reference: 'Gateway Ref',
+    generateOtp: 'Generate Demo OTP',
+    otp: 'Demo OTP',
+    otpPlaceholder: 'Enter 6-digit OTP',
+    verifyPay: 'Verify & Pay',
+    otpSent: 'Demo OTP sent to simulated SMS inbox',
+    sendPaymentCode: 'Send Payment Code',
+    openSmsInbox: 'Open Simulated SMS Inbox',
+    smsInboxTitle: 'Simulated SMS Inbox',
+    smsInboxHint: 'No real SMS was sent — the demo OTP is delivered here as a simulated inbox message.',
+    codeSentMasked: 'OTP sent to',
+    otpMismatch: 'OTP does not match',
+    invalidMobile: 'Please enter a valid mobile number',
+    successTitle: 'Payment Successful',
+    downloadReceipt: 'Download Receipt',
+    trackThis: 'Track this donation',
+    close: 'Close',
+    stepOtp: 'OTP verified',
+    stepGateway: 'Gateway payment confirmed',
+    stepChain: 'Blockchain record submitted',
+    stepReceipt: 'Donation receipt generated',
+  };
+
+  const paymentMethods = [
+    { id: 'bkash', emoji: '📱', label: 'bKash Simulation', accent: '#e2136e', short: 'BK' },
+    { id: 'nagad', emoji: '🟠', label: 'Nagad Simulation', accent: '#f97316', short: 'NG' },
+    { id: 'rocket', emoji: '🚀', label: 'Rocket Simulation', accent: '#8b5cf6', short: 'RK' },
+    { id: 'bank_card', emoji: '🏦', label: 'Bank/Card Simulation', accent: '#14b8a6', short: 'BC' },
+  ];
+  const selectedMethod = paymentMethods.find(m => m.id === paymentMethod) || paymentMethods[0];
+
+  const txHistoryKey = (addr = account) => {
+    if (!addr) return null;
+    return `br_tx_history_${String(CONFIG.CONTRACT_ADDRESS || 'default').toLowerCase()}_${addr.toLowerCase()}`;
+  };
+
+  const donationStorageKey = () => `br_donation_ids_${String(CONFIG.CONTRACT_ADDRESS || 'default').toLowerCase()}`;
+
+  const getSavedDonationIds = () => {
+    try { return JSON.parse(localStorage.getItem(donationStorageKey()) || '[]'); }
+    catch { return []; }
+  };
+
+  const saveDonationId = (id) => {
+    try {
+      const prev = getSavedDonationIds();
+      const updated = [id, ...prev.filter(x => x !== id)].slice(0, 10);
+      localStorage.setItem(donationStorageKey(), JSON.stringify(updated));
+    } catch {}
+  };
+
+  const normalizeMobile = (raw) => String(raw || '').replace(/\D/g, '');
+  const maskMobile = (raw) => {
+    const digits = normalizeMobile(raw);
+    const local = digits.startsWith('880') ? '0' + digits.slice(3) : digits.startsWith('0') ? digits : '0' + digits.slice(-10);
+    if (local.length < 7) return local;
+    return `${local.slice(0,3)}****${local.slice(-4)}`;
+  };
+  const isValidMobile = (raw) => {
+    const digits = normalizeMobile(raw);
+    return /^(8801|01)\d{9}$/.test(digits) || /^1\d{9}$/.test(digits);
+  };
+  const randomHex = (len=6) => Array.from({length: len}, () => Math.floor(Math.random()*16).toString(16).toUpperCase()).join('');
+  const makeGatewayRef = () => `${selectedMethod.short}-${new Date().getFullYear()}${String(new Date().getMonth()+1).padStart(2,'0')}-${randomHex(6)}`;
+  const delay = (ms) => new Promise(res => setTimeout(res, ms));
+
+  const downloadDonationReceipt = (record) => {
+    if (!record) return;
+    const text = `BLOCK-RELIEF DONATION RECEIPT\n\nDonation ID: ${record.Donation_ID}\nPublic ID: ${record.Public_ID}\nDonor: Anonymous\nMethod: ${record.Payment_Method}\nGateway Ref: ${record.Gateway_Ref || '—'}\nMasked Mobile: ${record.Masked_Mobile || '—'}\nAmount: BDT ${Number(record.Amount_BDT || 0).toLocaleString()}\nETH Equivalent: ${Number(record.Amount_ETH || 0).toFixed(8)} ETH\nStatus: ${record.Status}\nBlockchain TX: ${record.TxHash}\nTimestamp: ${record.Timestamp || new Date().toLocaleString()}\n\nSimulation only — no real money was deducted.\n`;
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${record.Donation_ID || 'donation-receipt'}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  useEffect(() => {
+    if (!checkoutOpen || checkoutStep === 'success') return;
+    setCheckoutTimer(300);
+    const id = setInterval(() => setCheckoutTimer(v => Math.max(v - 1, 0)), 1000);
+    return () => clearInterval(id);
+  }, [checkoutOpen, checkoutStep]);
+
   useEffect(() => {
     if (account) {
       try {
-        const saved = localStorage.getItem(`br_tx_history_${account.toLowerCase()}`);
+        const key = txHistoryKey(account);
+        const saved = key ? localStorage.getItem(key) : null;
         setTxHistory(saved ? JSON.parse(saved) : []);
-      } catch {
-        setTxHistory([]);
-      }
-    } else {
-      setTxHistory([]);
-    }
+      } catch { setTxHistory([]); }
+    } else setTxHistory([]);
   }, [account]);
+
+  const loadDonationData = useCallback(async () => {
+    try {
+      const [sumRes, listRes] = await Promise.all([
+        fetch(`${CONFIG.PYTHON_API}/api/donation_summary`),
+        fetch(`${CONFIG.PYTHON_API}/api/donations?limit=8`),
+      ]);
+      if (sumRes.ok) setDonationSummary(await sumRes.json());
+      if (listRes.ok) setPublicDonations(await listRes.json());
+    } catch {}
+  }, []);
+  useEffect(() => { loadDonationData(); }, []);
 
   const loadStats = useCallback(async () => {
     if (!contract) return;
@@ -2222,84 +3509,154 @@ function DonorDashboard({ showToast }) {
       const isDist = await contract.isDistributed();
       setStats({ collected, target, pct: pct.toNumber(), balance, reserve, dCount: dCount.toNumber(), vCount: vCount.toNumber(), isDist });
 
-      try {
-        const ticket = await contract.getMyTicket();
-        setMyTicket(ticket.toNumber());
-      } catch {}
-
-      try {
-        const dIndex = await contract.donorIndex(account);
-        const idx = dIndex.toNumber();
-        if (idx > 0) {
-          const [addr, amt, tick, donAt] = await contract.getDonor(idx - 1);
-          setMyDonation({ addr, amt, tick: tick.toNumber(), donAt: donAt.toNumber() });
-        } else {
-          const dCount2 = await contract.getDonorCount();
-          for (let i = 0; i < dCount2.toNumber(); i++) {
-            const [addr, amt, tick, donAt] = await contract.getDonor(i);
-            if (addr.toLowerCase() === account.toLowerCase()) {
-              setMyDonation({ addr, amt, tick: tick.toNumber(), donAt: donAt.toNumber() });
-              break;
-            }
+      try { const ticket = await contract.getMyTicket(); setMyTicket(ticket.toNumber()); } catch {}
+      if (account) {
+        try {
+          const dIndex = await contract.donorIndex(account);
+          const idx = dIndex.toNumber();
+          if (idx > 0) {
+            const [addr, amt, tick, donAt] = await contract.getDonor(idx - 1);
+            setMyDonation({ addr, amt, tick: tick.toNumber(), donAt: donAt.toNumber() });
           }
-        }
-      } catch {}
-
+        } catch {}
+      }
       if (isDist) {
         try {
           const vCount2 = await contract.victimCount();
           const pvs = [];
           for (let i = 1; i <= vCount2.toNumber(); i++) {
             try {
-              const [vid, hash, score, relief, wallet, isPaid] = await contract.getVictim(i);
+              const [vid, hash, score, allocatedAmount, relief, wallet, isPaid] = await contract.getVictim(i);
               if (isPaid) {
-                pvs.push({
-                  vid: vid.toNumber(),
-                  score: score.toNumber() / 100,
-                  relief,
-                  wallet,
-                });
+                const displayAmount = (relief && !relief.isZero?.()) ? relief : allocatedAmount;
+                pvs.push({ vid: vid.toNumber(), score: score.toNumber() / 100, relief: displayAmount, wallet });
               }
             } catch {}
           }
           setPaidVictims(pvs);
         } catch {}
       }
-
-    } catch(e) {
-      console.error(e);
-    }
+    } catch(e) { console.error(e); }
   }, [contract, account]);
+  useEffect(() => { if (isConnected) loadStats(); }, [isConnected, loadStats]);
 
-  useEffect(() => {
-    if (isConnected) loadStats();
-  }, [isConnected]);
+  const openGatewayCheckout = () => {
+    const amount = parseFloat(fiatAmt);
+    if (!amount || amount < 10) { showToast('Minimum simulated donation is 10 BDT', 'error'); return; }
+    setGatewayRef(makeGatewayRef());
+    setGeneratedOtp('');
+    setEnteredOtp('');
+    setGatewayProgress([]);
+    setCheckoutStep('details');
+    setCheckoutOpen(true);
+  };
+
+  const generateDemoOtp = async () => {
+    if (!isValidMobile(mobileNumber)) { showToast(copy.invalidMobile, 'error'); return; }
+    setOtpLoading(true);
+    try {
+      const res = await fetch(`${CONFIG.PYTHON_API}/api/send_payment_otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount_bdt: parseFloat(fiatAmt || 0),
+          payment_method: paymentMethod,
+          mobile: mobileNumber,
+          gateway_ref: gatewayRef,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'OTP generation failed');
+      setGeneratedOtp(data.otp);
+      setOtpMessage(data);
+      setSmsInboxOpen(false);
+      setEnteredOtp('');
+      setCheckoutStep('otp');
+      showToast(`${copy.otpSent}: ${data.masked_mobile}`, 'info');
+    } catch (e) {
+      showToast(`${e.message || e}. ${copy.apiHint}`, 'error');
+    }
+    setOtpLoading(false);
+  };
+
+  const submitGatewayPayment = async () => {
+    const amount = parseFloat(fiatAmt);
+    if (!isValidMobile(mobileNumber)) { showToast(copy.invalidMobile, 'error'); return; }
+    if (!generatedOtp || enteredOtp !== generatedOtp) { showToast(copy.otpMismatch, 'error'); return; }
+    setSimDonating(true);
+    setCheckoutStep('processing');
+    setGatewayProgress([]);
+    try {
+      setGatewayProgress([copy.stepOtp]);
+      await delay(450);
+      setGatewayProgress(p => [...p, copy.stepGateway]);
+      await delay(450);
+      setGatewayProgress(p => [...p, copy.stepChain]);
+      const res = await fetch(`${CONFIG.PYTHON_API}/api/simulated_donation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount_bdt: amount,
+          payment_method: paymentMethod,
+          mobile: mobileNumber,
+          gateway_ref: gatewayRef,
+          otp_verified: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Donation failed');
+      setGatewayProgress(p => [...p, copy.stepReceipt]);
+      setSimReceipt(data);
+      setDonationIdInput(data.Donation_ID);
+      saveDonationId(data.Donation_ID);
+      showToast(`✓ ${data.Donation_ID} confirmed`, 'success');
+      setCheckoutStep('success');
+      loadDonationData();
+      if (isConnected) loadStats();
+    } catch (e) {
+      showToast(`${e.message || e}. ${copy.apiHint}`, 'error');
+      setCheckoutStep('otp');
+    }
+    setSimDonating(false);
+  };
+
+  const handleTrackDonation = async (idOverride) => {
+    const id = String(idOverride || donationIdInput || '').trim().toUpperCase();
+    if (!id) return;
+    try {
+      const res = await fetch(`${CONFIG.PYTHON_API}/api/donation/${encodeURIComponent(id)}`);
+      const data = await res.json();
+      setDonationLookup(data);
+      if (data.found) saveDonationId(id);
+    } catch (e) { showToast(`${e.message || e}. ${copy.apiHint}`, 'error'); }
+  };
 
   const handleDonate = async () => {
-    if (!contract || !donateAmt) return;
+    if (!donateAmt) return;
     setDonating(true);
     try {
+      let activeContract = contract;
+      let activeAccount = account;
+      if (!isConnected || !activeContract) {
+        const connected = await connect();
+        activeContract = connected.contract;
+        activeAccount = connected.account;
+        showToast(t.walletConnected, 'success');
+      }
       const wei = ethers.utils.parseEther(donateAmt);
-      const tx = await contract.donate({ value: wei });
-      showToast(t.donationTxSent, "info");
+      const tx = await activeContract.donate({ value: wei });
+      showToast(t.donationTxSent, 'info');
       const receipt = await tx.wait();
-      showToast(`✓ ${donateAmt}${t.donatedSuccessSuffix}`, "success");
-      const newEntry = {
-        hash: receipt.transactionHash,
-        amount: donateAmt,
-        time: new Date().toLocaleString(),
-        block: receipt.blockNumber
-      };
+      showToast(`✓ ${donateAmt}${t.donatedSuccessSuffix}`, 'success');
+      const newEntry = { hash: receipt.transactionHash, amount: donateAmt, time: new Date().toLocaleString(), block: receipt.blockNumber };
       setTxHistory(prev => {
         const updated = [newEntry, ...prev];
-        try { localStorage.setItem(`br_tx_history_${account.toLowerCase()}`, JSON.stringify(updated)); } catch {}
+        try { const key = txHistoryKey(activeAccount); if (key) localStorage.setItem(key, JSON.stringify(updated)); } catch {}
         return updated;
       });
       setDonateAmt('');
-      loadStats();
-    } catch(e) {
-      showToast(e.reason || e.message, "error");
-    }
+      setTimeout(loadStats, 500);
+    } catch(e) { showToast(e.reason || e.message, 'error'); }
     setDonating(false);
   };
 
@@ -2308,344 +3665,151 @@ function DonorDashboard({ showToast }) {
     { id: 'track',  icon: '📡', label: t.sideTrack },
     { id: 'impact', icon: '🌊', label: t.sideImpact },
   ];
+  const savedIds = getSavedDonationIds();
+  const timerText = `${String(Math.floor(checkoutTimer / 60)).padStart(2,'0')}:${String(checkoutTimer % 60).padStart(2,'0')}`;
 
-  if (!isConnected) {
-    return (
-      <div style={{display:'flex', alignItems:'center', justifyContent:'center', minHeight:'60vh'}}>
-        <div className="card fade-in" style={{maxWidth:'390px', textAlign:'center', padding:'40px'}}>
-          <div style={{fontSize:'48px', marginBottom:'16px'}}>💎</div>
-          <h2 style={{fontSize:'20px', marginBottom:'8px'}}>{t.donorPortal}</h2>
-          <p className="text-muted text-sm" style={{marginBottom:'24px', lineHeight:'1.8'}}>
-            {t.donorPortalDesc}
-          </p>
-          <button className="btn btn-teal" style={{width:'100%'}} onClick={async () => {
-            try { await connect(); showToast(t.walletConnected, "success"); }
-            catch(e) { showToast(e.message, "error"); }
-          }}>
-            {t.connectWallet}
-          </button>
+  const GatewayModal = () => checkoutOpen && (
+    <div className="gateway-modal-backdrop">
+      <div className="gateway-modal" style={{'--gateway-color': selectedMethod.accent}}>
+        <div className="gateway-modal-top">
+          <div>
+            <div className="gateway-brand"><span>{selectedMethod.emoji}</span> {selectedMethod.label}</div>
+            <div className="text-xs text-dim">{copy.gatewayCheckout} • {copy.session}: {timerText}</div>
+          </div>
+          <button className="gateway-close" onClick={() => setCheckoutOpen(false)}>×</button>
         </div>
+
+        {checkoutStep !== 'success' && (
+          <div className="gateway-body-grid">
+            <div className="gateway-phone-card">
+              <div className="fake-phone-speaker" />
+              <div className="fake-phone-screen">
+                <div className="gateway-logo-big">{selectedMethod.emoji}</div>
+                <div className="gateway-merchant">{copy.merchantName}</div>
+                <div className="gateway-amount">৳{Number(fiatAmt || 0).toLocaleString()}</div>
+                <div className="gateway-ref-mini">{gatewayRef}</div>
+                <div className="fake-qr"><span>BR</span><small>{copy.qrPay}</small></div>
+              </div>
+            </div>
+
+            <div>
+              <div className="receipt-row"><span>{copy.merchant}</span><strong>{copy.merchantName}</strong></div>
+              <div className="receipt-row"><span>{copy.amountBDT}</span><strong>৳{Number(fiatAmt || 0).toLocaleString()}</strong></div>
+              <div className="receipt-row"><span>{copy.reference}</span><strong>{gatewayRef}</strong></div>
+              <div className="divider" />
+              <div className="form-group">
+                <label className="form-label">{copy.mobile}</label>
+                <input className="form-input" placeholder={copy.mobilePlaceholder} value={mobileNumber} onChange={e => setMobileNumber(e.target.value)} disabled={checkoutStep !== 'details'} />
+                {mobileNumber && <div className="text-xs text-muted mt-8">Masked: {maskMobile(mobileNumber)}</div>}
+              </div>
+
+              {checkoutStep === 'details' && (
+                <button className="btn btn-primary" style={{width:'100%'}} onClick={generateDemoOtp} disabled={otpLoading}>
+                  {otpLoading ? <><span className="spinner"/> {copy.processing}</> : `📩 ${copy.sendPaymentCode}`}
+                </button>
+              )}
+
+              {checkoutStep === 'otp' && (
+                <>
+                  <div className="demo-otp-banner">
+                    <span>{copy.codeSentMasked} {otpMessage?.masked_mobile || maskMobile(mobileNumber)}</span>
+                    <button type="button" onClick={() => setSmsInboxOpen(v => !v)}>{copy.openSmsInbox}</button>
+                  </div>
+                  {smsInboxOpen && (
+                    <div className="simulated-sms-inbox mt-16">
+                      <div className="sms-inbox-title">📩 {copy.smsInboxTitle}</div>
+                      <div className="sms-bubble">
+                        <div className="sms-sender">Block-Relief Gateway</div>
+                        <pre>{otpMessage?.message || `OTP: ${generatedOtp}`}</pre>
+                      </div>
+                      <div className="text-xs text-dim mt-8">{copy.smsInboxHint}</div>
+                    </div>
+                  )}
+                  <div className="form-group mt-16">
+                    <label className="form-label">{copy.otp}</label>
+                    <input className="form-input donation-amount-input" placeholder={copy.otpPlaceholder} maxLength="6" value={enteredOtp} onChange={e => setEnteredOtp(e.target.value.replace(/\D/g,'').slice(0,6))} />
+                  </div>
+                  <button className="btn btn-teal" style={{width:'100%', padding:'14px'}} disabled={simDonating} onClick={submitGatewayPayment}>
+                    {simDonating ? <><span className="spinner"/> {copy.processing}</> : `🔐 ${copy.verifyPay}`}
+                  </button>
+                </>
+              )}
+
+              {checkoutStep === 'processing' && (
+                <div className="gateway-steps">
+                  {[copy.stepOtp, copy.stepGateway, copy.stepChain, copy.stepReceipt].map(step => <div key={step} className={gatewayProgress.includes(step) ? 'done' : ''}>{gatewayProgress.includes(step) ? '✓' : '○'} {step}</div>)}
+                </div>
+              )}
+              <div className="alert alert-info mt-16" style={{fontSize:'12px'}}>{copy.simNote}</div>
+            </div>
+          </div>
+        )}
+
+        {checkoutStep === 'success' && simReceipt && (
+          <div className="gateway-success">
+            <div className="success-badge">✓</div>
+            <h2>{copy.successTitle}</h2>
+            <p>{copy.anonymous} • {simReceipt.Payment_Method}</p>
+            <div className="receipt-card mt-16">
+              <div className="receipt-row"><span>{copy.donationId}</span><strong>{simReceipt.Donation_ID}</strong></div>
+              <div className="receipt-row"><span>{copy.publicId}</span><strong>{simReceipt.Public_ID}</strong></div>
+              <div className="receipt-row"><span>{copy.reference}</span><strong>{simReceipt.Gateway_Ref}</strong></div>
+              <div className="receipt-row"><span>{copy.mobile}</span><strong>{simReceipt.Masked_Mobile || maskMobile(mobileNumber)}</strong></div>
+              <div className="receipt-row"><span>{copy.amountBDT}</span><strong>৳{Number(simReceipt.Amount_BDT).toLocaleString()}</strong></div>
+              <div className="hash mt-8">{simReceipt.TxHash}</div>
+            </div>
+            <div style={{display:'flex', gap:10, justifyContent:'center', flexWrap:'wrap', marginTop:16}}>
+              <button className="btn btn-outline" onClick={() => downloadDonationReceipt(simReceipt)}>⬇ {copy.downloadReceipt}</button>
+              <button className="btn btn-primary" onClick={() => { setCheckoutOpen(false); setTab('track'); handleTrackDonation(simReceipt.Donation_ID); }}>📡 {copy.trackThis}</button>
+            </div>
+          </div>
+        )}
       </div>
-    );
-  }
+    </div>
+  );
 
   return (
     <div className="layout">
       <div className="sidebar">
-        <div style={{padding:'0 16px 16px', marginBottom:'8px'}}>
-          <div className="text-xs text-dim" style={{textTransform:'uppercase', letterSpacing:'0.1em'}}>{t.donorPanel}</div>
-        </div>
-        {sidebarItems.map(item => (
-          <div key={item.id} className={`sidebar-item ${tab === item.id ? 'active' : ''}`}
-            onClick={() => setTab(item.id)}>
-            <span className="sidebar-icon">{item.icon}</span>
-            <span>{item.label}</span>
-          </div>
-        ))}
+        <div style={{padding:'0 16px 16px', marginBottom:'8px'}}><div className="text-xs text-dim" style={{textTransform:'uppercase', letterSpacing:'0.1em'}}>{t.donorPanel}</div></div>
+        {sidebarItems.map(item => <div key={item.id} className={`sidebar-item ${tab === item.id ? 'active' : ''}`} onClick={() => setTab(item.id)}><span className="sidebar-icon">{item.icon}</span><span>{item.label}</span></div>)}
         <div className="divider" style={{margin:'16px 0'}}/>
-        <div style={{padding:'0 16px'}}>
-          <div className="text-xs text-dim mb-8">{t.myWallet}</div>
-          <div className="hash" style={{fontSize:'10px'}}>{account}</div>
-          {myTicket > 0 && <div className="badge badge-blue mt-8">{t.donorId} #{myTicket}</div>}
-        </div>
+        <div style={{padding:'0 16px'}}><div className="text-xs text-dim mb-8">{t.myWallet}</div>{isConnected ? <div className="hash" style={{fontSize:'10px'}}>{account}</div> : <div className="badge badge-blue">{copy.walletOptional}</div>}{myTicket > 0 && <div className="badge badge-blue mt-8">{t.donorId} #{myTicket}</div>}</div>
       </div>
 
       <div className="main-content fade-in">
-
-        {/* ===== DONATE TAB ===== */}
         {tab === 'donate' && (
           <div>
-            <div className="section-header">
-              <div className="section-title">{t.makeDonation}</div>
-              <div className="section-sub">{t.donationDesc}</div>
-            </div>
-
+            <div className="donation-hero-panel mb-24"><div><div className="section-title">{t.makeDonation}</div><div className="section-sub">{copy.walletFreeDesc}</div></div><div className="donation-total-pill"><span>৳{Number(donationSummary?.total_bdt || 0).toLocaleString()}</span><small>{donationSummary?.total_count || 0} anonymous donations</small></div></div>
+            <div className="donation-mode-switch mb-16"><button className={donationMode === 'simulated' ? 'active' : ''} onClick={() => setDonationMode('simulated')}>✨ {copy.walletFreeTitle}</button><button className={donationMode === 'metamask' ? 'active' : ''} onClick={() => setDonationMode('metamask')}>🦊 {copy.cryptoTitle}</button></div>
             <div className="grid-2">
-              <div className="card card-glow">
-                <div style={{fontWeight:600, marginBottom:'16px', color:'var(--teal2)'}}>{t.donateETH}</div>
-
-                {stats?.isDist ? (
-                  <div className="alert alert-warning">{t.distCompletedNoDonation}</div>
-                ) : (
-                  <>
-                    <div className="form-group">
-                      <label className="form-label">{t.amountLabel}</label>
-                      <input
-                        className="form-input"
-                        type="number" step="0.001" min="0.001"
-                        placeholder={t.amountPlaceholder}
-                        value={donateAmt}
-                        onChange={e => setDonateAmt(e.target.value)}
-                      />
-                      {donateAmt && (
-                        <div className="text-xs text-muted mt-8">
-                          {t.approxBDT} {Math.round(parseFloat(donateAmt || 0) * CONFIG.ETH_TO_BDT).toLocaleString()} BDT
-                        </div>
-                      )}
-                    </div>
-                    <div style={{display:'flex', gap:'8px', marginBottom:'16px', flexWrap:'wrap'}}>
-                      {['0.01','0.05','0.1','0.5'].map(amt => (
-                        <button key={amt} className="btn btn-outline btn-sm" onClick={() => setDonateAmt(amt)}>
-                          {amt} ETH
-                        </button>
-                      ))}
-                    </div>
-                    <button
-                      className="btn btn-teal" style={{width:'100%'}}
-                      disabled={donating || !donateAmt}
-                      onClick={handleDonate}
-                    >
-                      {donating ? <><span className="spinner"/> {t.donating}</> : t.donateNowAction}
-                    </button>
-                    {stats?.reserve && !stats.reserve.isZero?.() ? (
-                      <div className="alert alert-info mt-16">
-                        {t.targetReachedReserve}: {fmtETH(stats.reserve)} ETH
-                      </div>
-                    ) : (
-                      <div className="alert alert-info mt-16">
-                        {t.donationGoesToFund}
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-
-              <div className="card">
-                <div style={{fontWeight:600, marginBottom:'16px'}}>{t.fundCurrentStatus}</div>
-                <div style={{marginBottom:'12px'}}>
-                  <div className="progress-bar">
-                    <div className="progress-fill" style={{width:`${Math.min(stats?.pct ?? 0, 100)}%`}} />
-                  </div>
-                  <div className="flex-between mt-8">
-                    <span className="text-xs text-dim">{fmtETH(stats?.collected)} {t.ethRaised}</span>
-                    <span className="text-xs text-dim">{stats?.pct ?? 0}%</span>
-                  </div>
+              {donationMode === 'simulated' ? (
+                <div className="card card-glow"><div className="flex-between mb-16"><div><div style={{fontWeight:600, color:'var(--teal2)'}}>{copy.walletFreeTitle}</div><div className="text-xs text-dim mt-8">{copy.anonymous}</div></div><span className="badge badge-green">Gateway Simulation</span></div>
+                  <div className="form-group"><label className="form-label">{copy.amountBDT}</label><input className="form-input donation-amount-input" type="number" min="10" step="10" value={fiatAmt} onChange={e => setFiatAmt(e.target.value)} />{fiatAmt && <div className="text-xs text-muted mt-8">≈ {(parseFloat(fiatAmt || 0) / CONFIG.ETH_TO_BDT).toFixed(6)} ETH</div>}</div>
+                  <div className="quick-amounts mb-16">{[100,500,1000,5000,10000].map(amt => <button key={amt} onClick={() => setFiatAmt(String(amt))}>৳{amt.toLocaleString()}</button>)}</div>
+                  <div className="form-label">{copy.chooseMethod}</div><div className="payment-method-grid mb-16">{paymentMethods.map(m => <button key={m.id} className={`payment-method-card ${paymentMethod === m.id ? 'active' : ''}`} style={{'--method-color': m.accent}} onClick={() => setPaymentMethod(m.id)}><span className="pm-emoji">{m.emoji}</span><span>{m.label}</span></button>)}</div>
+                  <div className="alert alert-info mb-16" style={{fontSize:'12px'}}>{copy.simNote}</div>
+                  <button className="btn btn-teal" style={{width:'100%', padding:'14px'}} onClick={openGatewayCheckout}>🧾 {copy.continueGateway}</button>
+                  {simReceipt && <div className="receipt-card mt-16"><div className="receipt-head"><span>🧾 {copy.receiptTitle}</span><button onClick={() => { navigator.clipboard?.writeText(simReceipt.Donation_ID); showToast(copy.copied, 'success'); }}>Copy ID</button></div><div className="receipt-row"><span>{copy.donationId}</span><strong>{simReceipt.Donation_ID}</strong></div><div className="receipt-row"><span>{copy.reference}</span><strong>{simReceipt.Gateway_Ref}</strong></div><div className="receipt-row"><span>{copy.method}</span><strong>{simReceipt.Payment_Method}</strong></div><div className="receipt-row"><span>{copy.amountBDT}</span><strong>৳{Number(simReceipt.Amount_BDT).toLocaleString()}</strong></div><div className="hash mt-8">{simReceipt.TxHash}</div></div>}
                 </div>
-                <div className="divider"/>
-                {[
-                  [t.totalRaised, fmtETH(stats?.collected) + ' ETH'],
-                  [t.targetLabel, fmtETH(stats?.target) + ' ETH'],
-                  [t.reserveFund, fmtETH(stats?.reserve) + ' ETH'],
-                  [t.totalDonors, stats?.dCount ?? 0],
-                  [t.registeredRecip, stats?.vCount ?? 0],
-                  [t.statusLabel, stats?.isDist ? t.distCompleted : t.collecting],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex-between" style={{padding:'7px 0', borderBottom:'1px solid var(--border)'}}>
-                    <span className="text-sm text-muted">{k}</span>
-                    <span className="text-sm text-mono">{v}</span>
-                  </div>
-                ))}
-              </div>
+              ) : (
+                <div className="card card-glow"><div style={{fontWeight:600, marginBottom:'8px', color:'var(--teal2)'}}>{copy.cryptoTitle}</div><div className="text-xs text-dim mb-16">{copy.cryptoDesc}</div>{!isConnected ? <button className="btn btn-teal" style={{width:'100%', padding:'14px'}} onClick={async () => { try { await connect(); showToast(t.walletConnected, 'success'); } catch(e) { showToast(e.message, 'error'); } }}>🦊 {copy.connectForEth}</button> : stats?.isDist ? <div className="alert alert-warning">{t.distCompletedNoDonation}</div> : <><div className="form-group"><label className="form-label">{t.amountLabel}</label><input className="form-input donation-amount-input" type="number" step="0.001" min="0.001" placeholder={t.amountPlaceholder} value={donateAmt} onChange={e => setDonateAmt(e.target.value)} />{donateAmt && <div className="text-xs text-muted mt-8">{t.approxBDT} {Math.round(parseFloat(donateAmt || 0) * CONFIG.ETH_TO_BDT).toLocaleString()} BDT</div>}</div><div className="quick-amounts mb-16">{['0.01','0.05','0.1','0.5'].map(amt => <button key={amt} onClick={() => setDonateAmt(amt)}>{amt} ETH</button>)}</div><button className="btn btn-teal" style={{width:'100%', padding:'14px'}} disabled={donating || !donateAmt} onClick={handleDonate}>{donating ? <><span className="spinner"/> {t.donating}</> : t.donateNowAction}</button></> }</div>
+              )}
+              <div className="card"><div style={{fontWeight:600, marginBottom:'16px'}}>📊 {t.fundCurrentStatus}</div>{stats ? <><div className="progress-bar"><div className="progress-fill" style={{width:`${Math.min(stats?.pct ?? 0, 100)}%`}} /></div><div className="flex-between mt-8 mb-16"><span className="text-xs text-dim">{fmtETH(stats?.collected)} {t.ethRaised}</span><span className="text-xs text-dim">{stats?.pct ?? 0}%</span></div></> : <div className="alert alert-info mb-16">{copy.connectForEth}</div>}<div className="channel-summary-grid mb-16">{(donationSummary?.channels || []).map(ch => <div key={ch.Payment_Method} className="channel-chip"><strong>৳{Number(ch.Total_BDT || 0).toLocaleString()}</strong><span>{ch.Payment_Method}</span></div>)}</div><div style={{fontWeight:600, marginBottom:'10px'}}>{copy.publicFeed}</div><div className="anonymous-feed">{publicDonations.length === 0 ? <div className="text-sm text-dim">{copy.noPublicDonations}</div> : publicDonations.map((d, i) => <div key={i} className="anon-feed-item"><div><strong>{d.Public_ID}</strong><span>{d.Payment_Method}</span></div><b>৳{Number(d.Amount_BDT || 0).toLocaleString()}</b></div>)}</div></div>
             </div>
-
-            {txHistory.length > 0 && (
-              <div className="card mt-16">
-                <div style={{fontWeight:600, marginBottom:'12px'}}>{t.myTransactions}</div>
-                <div className="table-wrap">
-                  <table>
-                    <thead><tr><th>{t.txHash}</th><th>{t.amountCol}</th><th>{t.blockCol}</th><th>{t.timeLabel}</th></tr></thead>
-                    <tbody>
-                      {txHistory.map((tx, i) => (
-                        <tr key={i}>
-                          <td><span className="hash">{shortHash(tx.hash)}</span></td>
-                          <td className="text-mono text-teal">{tx.amount} ETH</td>
-                          <td className="text-mono">#{tx.block}</td>
-                          <td className="text-sm text-muted">{tx.time}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+            {txHistory.length > 0 && <div className="card mt-16"><div style={{fontWeight:600, marginBottom:'12px'}}>{t.myTransactions}</div><div className="table-wrap"><table><thead><tr><th>{t.txHash}</th><th>{t.amountCol}</th><th>{t.blockCol}</th><th>{t.timeLabel}</th></tr></thead><tbody>{txHistory.map((tx, i) => <tr key={i}><td><span className="hash">{shortHash(tx.hash)}</span></td><td className="text-mono text-teal">{tx.amount} ETH</td><td className="text-mono">#{tx.block}</td><td className="text-sm text-muted">{tx.time}</td></tr>)}</tbody></table></div></div>}
           </div>
         )}
 
-        {/* ===== TRACK TAB ===== */}
-        {tab === 'track' && (
-          <div>
-            <div className="section-header">
-              <div className="section-title">{t.fundFlow}</div>
-              <div className="section-sub">{t.fundFlowDesc}</div>
-            </div>
+        {tab === 'track' && <div><div className="section-header"><div className="section-title">{copy.trackTitle}</div><div className="section-sub">{copy.trackDesc}</div></div><div className="grid-2"><div className="card"><div className="form-group"><label className="form-label">{copy.donationId}</label><input className="form-input" placeholder={copy.trackPlaceholder} value={donationIdInput} onChange={e => setDonationIdInput(e.target.value)} onKeyDown={e => e.key==='Enter' && handleTrackDonation()} /></div><button className="btn btn-primary" style={{width:'100%'}} onClick={() => handleTrackDonation()}>{copy.trackBtn}</button><div className="divider"/><div style={{fontWeight:600, marginBottom:'10px'}}>{copy.savedIds}</div>{savedIds.length === 0 ? <div className="text-sm text-dim">{copy.noSavedIds}</div> : savedIds.map(id => <button key={id} className="saved-id-chip" onClick={() => { setDonationIdInput(id); handleTrackDonation(id); }}>{id}</button>)}</div><div className="card">{!donationLookup ? <div className="text-sm text-dim" style={{padding:'24px', textAlign:'center'}}>{copy.trackDesc}</div> : !donationLookup.found ? <div className="alert alert-warning">{copy.notFound}</div> : <div className="receipt-card"><div className="receipt-head"><span>✅ {donationLookup.Status}</span><button onClick={() => downloadDonationReceipt(donationLookup)}>⬇</button></div><div className="receipt-row"><span>{copy.donationId}</span><strong>{donationLookup.Donation_ID}</strong></div><div className="receipt-row"><span>{copy.reference}</span><strong>{donationLookup.Gateway_Ref || '—'}</strong></div><div className="receipt-row"><span>{copy.mobile}</span><strong>{donationLookup.Masked_Mobile || '—'}</strong></div><div className="receipt-row"><span>{copy.method}</span><strong>{donationLookup.Payment_Method}</strong></div><div className="receipt-row"><span>{copy.amountBDT}</span><strong>৳{Number(donationLookup.Amount_BDT || 0).toLocaleString()}</strong></div><div className="receipt-row"><span>{copy.equivalentEth}</span><strong>{Number(donationLookup.Amount_ETH || 0).toFixed(6)} ETH</strong></div><div className="hash mt-8">{donationLookup.TxHash}</div></div>}</div></div></div>}
 
-            <div className="card mb-16">
-              <div style={{fontWeight:600, marginBottom:'20px'}}>{t.fundFlowTitle}</div>
-              <div style={{display:'flex', alignItems:'center', gap:'0', flexWrap:'wrap'}}>
-                {[
-                  { label: t.donationPool, val: fmtETH(stats?.collected) + ' ETH', color: '#60a5fa' },
-                  { label: '→', val: '', color: 'transparent' },
-                  { label: t.victimAllocation, val: fmtETH(stats?.collected) + ' ETH', color: '#2dd4bf' },
-                ].map((step, i) => (
-                  <div key={i} style={{
-                    flex: step.label === '→' ? '0 0 auto' : 1,
-                    textAlign: 'center', padding: '12px 8px',
-                    background: step.color === 'transparent' ? 'none' : `${step.color}1c`,
-                    borderRadius: '10px', margin: step.label === '→' ? '0 4px' : '0 4px',
-                    color: step.color === 'transparent' ? 'var(--text3)' : step.color,
-                    fontSize: step.label === '→' ? '20px' : '13px',
-                  }}>
-                    {step.label !== '→' && <div style={{fontWeight:600, marginBottom:'4px'}}>{step.label}</div>}
-                    {step.label === '→' ? '→' : <div className="text-mono" style={{fontSize:'15px'}}>{step.val}</div>}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="card">
-              <div style={{fontWeight:600, marginBottom:'16px'}}>{t.contractVerify}</div>
-              <div className="alert alert-info mb-16">
-                {t.contractVerifyInfo}
-              </div>
-              {[
-                { label: t.contractAddr, val: CONFIG.CONTRACT_ADDRESS },
-                { label: t.networkLabel, val: 'Ganache Local (Chain ID: 1337)' },
-                { label: t.distStatusLabel, val: stats?.isDist ? t.completed : t.pending },
-              ].map(item => (
-                <div key={item.label} style={{marginBottom:'12px'}}>
-                  <div className="text-xs text-dim mb-8">{item.label}</div>
-                  <div className="hash">{item.val}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ===== IMPACT TAB ===== */}
-        {tab === 'impact' && (
-          <div>
-            <div className="section-header">
-              <div className="section-title">{t.myImpact}</div>
-              <div className="section-sub">{t.myImpactDesc}</div>
-            </div>
-
-            {!myDonation ? (
-              <div className="card" style={{textAlign:'center', padding:'48px'}}>
-                <div style={{fontSize:'48px', marginBottom:'16px'}}>💎</div>
-                <div style={{color:'var(--text3)', marginBottom:'12px'}}>{t.noDonationFound}</div>
-                <div className="text-xs text-dim">{t.goToDonate}</div>
-              </div>
-            ) : (
-              <div>
-                <div className="grid-2 mb-16">
-                  <div className="card">
-                    <div style={{fontWeight:600, marginBottom:'16px', color:'var(--teal2)'}}>{t.myContribution}</div>
-                    {[
-                      [t.totalDonatedLabel, fmtETH(myDonation.amt) + ' ETH'],
-                      [t.inBDT, fmtBDT(myDonation.amt) + ' BDT'],
-                      [t.donorIdLabel, '#' + myDonation.tick],
-                      [t.donatedAtLabel, myDonation.donAt ? new Date(myDonation.donAt * 1000).toLocaleString() : '—'],
-                    ].map(([k, v]) => (
-                      <div key={k} className="flex-between" style={{padding:'9px 0', borderBottom:'1px solid var(--border)'}}>
-                        <span className="text-sm text-muted">{k}</span>
-                        <span className="text-sm text-mono text-teal">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="card">
-                    <div style={{fontWeight:600, marginBottom:'16px'}}>{t.mySharePool}</div>
-                    {stats && myDonation && (
-                      <>
-                        <div className="stat-card mb-16">
-                          <div className="stat-label">{t.contributionPct}</div>
-                          <div className="stat-value text-accent">
-                            {stats.collected && myDonation.amt
-                              ? ((parseFloat(ethers.utils.formatEther(myDonation.amt)) /
-                                 parseFloat(ethers.utils.formatEther(stats.collected))) * 100).toFixed(2) + '%'
-                              : '0%'}
-                          </div>
-                        </div>
-                        <div className="progress-bar mb-16">
-                          <div className="progress-fill" style={{
-                            width: stats.collected && myDonation.amt
-                              ? Math.min(((parseFloat(ethers.utils.formatEther(myDonation.amt)) /
-                                 parseFloat(ethers.utils.formatEther(stats.collected))) * 100), 100) + '%'
-                              : '0%'
-                          }} />
-                        </div>
-                        <div className="flex-between" style={{padding:'8px 0', borderBottom:'1px solid var(--border)'}}>
-                          <span className="text-sm text-muted">{t.totalDonors}</span>
-                          <span className="text-sm text-mono">{stats.dCount}</span>
-                        </div>
-                        <div className="flex-between" style={{padding:'8px 0', borderBottom:'1px solid var(--border)'}}>
-                          <span className="text-sm text-muted">{t.helpedPeople}</span>
-                          <span className="text-sm text-mono text-green">
-                            ~{Math.ceil((stats?.vCount ?? 100) *
-                              (myDonation.amt && stats.collected
-                                ? parseFloat(ethers.utils.formatEther(myDonation.amt)) /
-                                  parseFloat(ethers.utils.formatEther(stats.collected))
-                                : 0))}{t.peopleSuffix}
-                          </span>
-                        </div>
-                        <div className="flex-between" style={{padding:'8px 0'}}>
-                          <span className="text-sm text-muted">{t.distStatusLabel}</span>
-                          <span className={`text-sm ${stats.isDist ? 'text-green' : 'text-amber'}`}>
-                            {stats.isDist ? t.completed : t.pending}
-                          </span>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {paidVictims.length > 0 && (
-                  <div className="card">
-                    <div style={{fontWeight:600, marginBottom:'4px'}}>{t.paidList}</div>
-                    <div className="text-xs text-dim mb-16">{t.paidListDesc}</div>
-                    <div className="table-wrap">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>{t.recipientId}</th>
-                            <th>{t.ahpScore}</th>
-                            <th>{t.reliefETH}</th>
-                            <th>{t.reliefBDT}</th>
-                            <th>{t.walletAddr}</th>
-                            <th>{t.statusLabel}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {paidVictims.slice(0, 20).map(v => (
-                            <tr key={v.vid}>
-                              <td className="text-mono text-accent">#{v.vid}</td>
-                              <td className="text-mono">{v.score.toFixed(2)}</td>
-                              <td className="text-mono">{fmtETH(v.relief)}</td>
-                              <td className="text-mono text-teal">{fmtBDT(v.relief)}</td>
-                              <td className="text-mono text-sm">{shortAddr(v.wallet)}</td>
-                              <td><span className="badge badge-green">{t.paidLabel}</span></td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      {paidVictims.length > 20 && (
-                        <div className="text-xs text-dim" style={{padding:'12px', textAlign:'center'}}>
-                          {paidVictims.length}{t.showingOfSuffix}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {stats?.isDist && paidVictims.length === 0 && (
-                  <div className="card" style={{textAlign:'center', padding:'32px', color:'var(--text3)'}}>
-                    {t.loadingPaid}
-                  </div>
-                )}
-
-                {!stats?.isDist && (
-                  <div className="alert alert-info mt-0">
-                    {t.distNotTriggered}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
+        {tab === 'impact' && <div><div className="section-header"><div className="section-title">{t.myImpact}</div><div className="section-sub">{t.myImpactDesc}</div></div><div className="grid-2 mb-16"><div className="stat-card"><div className="stat-label">Wallet-free donations</div><div className="stat-value text-teal">{savedIds.length}</div><div className="stat-sub">Donation IDs saved in this browser</div></div><div className="stat-card"><div className="stat-label">Anonymous pool</div><div className="stat-value text-accent">৳{Number(donationSummary?.total_bdt || 0).toLocaleString()}</div><div className="stat-sub">Simulated non-wallet channels</div></div></div>{myDonation ? <div className="card mb-16"><div style={{fontWeight:600, marginBottom:'16px', color:'var(--teal2)'}}>{t.myContribution}</div>{[[t.totalDonatedLabel, fmtETH(myDonation.amt) + ' ETH'], [t.inBDT, fmtBDT(myDonation.amt) + ' BDT'], [t.donorIdLabel, '#' + myDonation.tick], [t.donatedAtLabel, myDonation.donAt ? new Date(myDonation.donAt * 1000).toLocaleString() : '—']].map(([k, v]) => <div key={k} className="flex-between" style={{padding:'9px 0', borderBottom:'1px solid var(--border)'}}><span className="text-sm text-muted">{k}</span><span className="text-sm text-mono text-teal">{v}</span></div>)}</div> : <div className="alert alert-info mb-16">{isConnected ? t.noDonationFound : copy.connectForEth}</div>}{paidVictims.length > 0 && <div className="card"><div style={{fontWeight:600, marginBottom:'4px'}}>{t.paidList}</div><div className="text-xs text-dim mb-16">{t.paidListDesc}</div><div className="table-wrap"><table><thead><tr><th>{t.recipientId}</th><th>{t.ahpScore}</th><th>{t.reliefETH}</th><th>{t.reliefBDT}</th><th>{t.walletAddr}</th><th>{t.statusLabel}</th></tr></thead><tbody>{paidVictims.slice(0,20).map(v => <tr key={v.vid}><td className="text-mono text-accent">#{v.vid}</td><td className="text-mono">{v.score.toFixed(2)}</td><td className="text-mono">{fmtETH(v.relief)}</td><td className="text-mono text-teal">{fmtBDT(v.relief)}</td><td className="text-mono text-sm">{shortAddr(v.wallet)}</td><td><span className="badge badge-green">{t.paidLabel}</span></td></tr>)}</tbody></table></div></div>}</div>}
       </div>
+      {GatewayModal()}
     </div>
   );
 }
+
 // ============================================================
 //  VICTIM PORTAL
 // ============================================================
@@ -2667,9 +3831,6 @@ function VictimPortal({ showToast }) {
     } catch {}
   }, []);
 
-  const [claiming, setClaiming] = useState(false);
-  const { contract, isConnected, connect } = useContract();
-
   const lookup = async () => {
     if (!nid.trim()) { showToast(t.enterNid, "error"); return; }
     setLoading(true);
@@ -2684,47 +3845,35 @@ function VictimPortal({ showToast }) {
 
     if (!data) data = mockData(nid.trim());
 
-    if (data && data.found && readContract) {
-      try {
-        const [vCount, totalDist, isDist] = await readContract.getDistributionProgress();
-        const victimData = await readContract.getVictim(data.victim_id);
-        const isPaidOnChain = victimData.isPaid;
+    if (data && data.found) {
+      const apiReceipt = { receipt_id: data.receipt_id, tx_hash: data.tx_hash };
+      const unpaidStage = data.verification_status === 'Verified' ? 'Approved' : (data.verification_status || 'Pending');
 
-        if (isPaidOnChain) {
-          data.stage = 'Disbursed';
-        } else if (isDist) {
-          data.stage = data.verification_status === 'Verified' ? 'Approved' : 'Rejected';
-        } else {
-          const statusMap = { 'Verified': 'Verified', 'Pending': 'Pending' };
-          data.stage = statusMap[data.verification_status] || 'Pending';
-          data.receipt_id = null;
-          data.tx_hash = null;
+      // Never trust old receipts.csv alone for live status. A recipient becomes
+      // Disbursed only when the CURRENT smart contract says this victim is paid.
+      data.stage = unpaidStage;
+      data.receipt_id = null;
+      data.tx_hash = null;
+
+      if (readContract) {
+        try {
+          const victimData = await readContract.getVictim(data.victim_id);
+          const isPaidOnChain = victimData.isPaid || victimData[6];
+
+          if (isPaidOnChain) {
+            data.stage = 'Disbursed';
+            data.receipt_id = apiReceipt.receipt_id || null;
+            data.tx_hash = apiReceipt.tx_hash || null;
+          }
+        } catch (e) {
+           console.error("Contract read error", e);
         }
-      } catch (e) {
-         console.error("Contract read error", e);
       }
     }
 
     setResult(data);
     setChecked(true);
     setLoading(false);
-  };
-
-  const handleClaim = async () => {
-    if (!isConnected) {
-       try { await connect(); } catch(e) { showToast(e.message, "error"); return; }
-    }
-    setClaiming(true);
-    try {
-      const tx = await contract.claimRelief(result.victim_id);
-      showToast("Claim transaction sent...", "info");
-      await tx.wait();
-      showToast("Relief claimed successfully!", "success");
-      lookup();
-    } catch (e) {
-      showToast(e.reason || e.message, "error");
-    }
-    setClaiming(false);
   };
 
   const mockData = (searchNid) => {
@@ -2912,12 +4061,7 @@ function VictimPortal({ showToast }) {
                         </div>
                       </div>
 
-                      {result.stage === 'Approved' && (
-                        <button className="btn btn-primary mt-16" style={{width:'100%', padding:'14px'}}
-                          onClick={handleClaim} disabled={claiming}>
-                          {claiming ? <><span className="spinner"/> Claiming...</> : '🎁 Claim Relief Funds'}
-                        </button>
-                      )}
+                      
 
                       <div className="alert alert-info mt-16" style={{fontSize:'12px'}}>
                         {t.vulnExplain}
@@ -2987,5 +4131,5 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1207c007bb48dfd',t:'MTc4MjUyMTcwNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

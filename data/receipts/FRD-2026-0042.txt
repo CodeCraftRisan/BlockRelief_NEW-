@@ -11,15 +11,15 @@
   MFS Linked      : bKash-00033
   Mobile          : +8801359437769
 
-  Amount Paid     : 70.35 BDT
-                    (0.000703 ETH)
+  Amount Paid     : 937.80 BDT
+                    (0.009378 ETH)
 
-  TX Hash         : cb34722f69573ef484c3208219dbce837c96012c4251252eab8dbe11c5f89db0
-  Timestamp       : 2026-05-23 13:05:46
+  TX Hash         : 86e019035890567ae0de34380a8eadc4c565fe72de3da59c8a69d292341a9a68
+  Timestamp       : 2026-06-21 18:13:12
 
   ----------------------------------------------
   Receipt Hash (SHA-256):
-  0x65d669075f2c9fae063d8f87147dd567801cf765110f9155f62b317661ebe847
+  0xe733c61671dec229cce18b56d6bed6953ce2019ae168c58217bf997f3db8d9b7
   ----------------------------------------------
 
   This receipt is cryptographically signed and
