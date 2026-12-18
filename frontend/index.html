@@ -1051,7 +1051,7 @@ const TRANSLATIONS = {
     heroTagline: 'BLOCKCHAIN • BANGLADESH • FLOOD RELIEF',
     heroTitle1: 'Deliver ',
     heroHighlight: 'Fast, Transparent & Secure',
-    heroTitle2: ' Aid to Flood Victims',
+    heroTitle2: ' Aid to Flood-Affected People',
     heroSub: 'Families in Sylhet, Sunamganj, Kurigram, Jamalpur and other flood-affected regions urgently need food, clean water, medicine and emergency aid. Block-Relief is a platform where every step—from donation to distribution—is trackable.',
     heroNote: 'Our goal is to ensure that disaster relief funds reach the right people quickly, and donors can see exactly where their support is used. By combining technology with humanity, we aim to make relief management more accountable.',
     donateNowBtn: 'Donate Now',
@@ -1337,7 +1337,7 @@ function useLang() {
 const CONFIG = {
   GANACHE_URL: "http://127.0.0.1:7545",
   CHAIN_ID: 1337,
-  CONTRACT_ADDRESS: "0xCcAFDB52A8D436619F8F639EB7Ad8D08C1B96E56",
+  CONTRACT_ADDRESS: "0x23CDbfE801Ce5097034248969533DF9D552276C3",
   PYTHON_API: "http://127.0.0.1:5000",
   ETH_TO_BDT: 100000,
 };
@@ -2447,14 +2447,16 @@ function AdminDashboard({ showToast }) {
       if (res.ok) setBackendData(await res.json());
     } catch {
       setBackendData({
-        total_victims: 100,
-        verified: 100,
-        rejected: 10,
-        total_submissions: 110,
-        verification_rate: 90.9,
-        total_allocated_bdt: 1000000,
+        total_population: 1000,
+        affected_people: 420,
+        verified: 420,
+        rejected: 0,
+        total_submissions: 420,
+        verification_rate: 100.0,
+        total_allocated_bdt: 900000,
         avg_score: 53.2,
         receipts: 0,
+        flood_alerts_count: 2,
       });
     }
   }, []);

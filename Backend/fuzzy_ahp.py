@@ -5,10 +5,12 @@ import os
 import sys
 from pathlib import Path
 
-# Add script directory to sys.path to resolve config import from any working directory
-sys.path.append(str(Path(__file__).resolve().parent))
-import config
-from utils.logging_utils import get_logger
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
+from Backend.utils.logging_utils import get_logger
 
 logger = get_logger("fuzzy_ahp")
 

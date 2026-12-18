@@ -30,7 +30,9 @@ CORS(app)  # React frontend cross-origin allow করবে
 # ---- Paths (config.py এর মতো) ----
 BASE_DIR   = Path(__file__).resolve().parent.parent
 DATA_DIR   = BASE_DIR / "data"
+PROCESSED_DIR = DATA_DIR / "processed"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
@@ -53,8 +55,11 @@ PAYMENT_METHODS = {
     "bank_card": {"label": "Bank/Card Simulation", "code": 4, "emoji": "🏦"},
 }
 
-def read_csv(filename):
-    path = DATA_DIR / filename
+def read_csv(filename, use_processed=False):
+    if use_processed:
+        path = PROCESSED_DIR / filename
+    else:
+        path = DATA_DIR / filename
     if path.exists():
         return pd.read_csv(path)
     return pd.DataFrame()
@@ -292,11 +297,24 @@ def _donation_summary_payload() -> dict:
 @app.route('/api/summary')
 def summary():
     try:
-        verified   = read_csv('verified_victims.csv')
-        rejected   = read_csv('rejected_entries.csv')
-        volunteer  = read_csv('volunteer_input.csv')
-        allocation = read_csv('fund_allocation.csv')
+        verified   = read_csv('verified_affected_people.csv', use_processed=True)
+        rejected   = read_csv('rejected_affected_people.csv', use_processed=True)
+        allocation = read_csv('fund_allocation.csv', use_processed=True)
         receipts   = read_csv('receipts.csv')
+
+        # Population registry stats
+        population = read_csv('population_registry.csv', use_processed=False)
+        if population.empty:
+            population = pd.read_csv(PROCESSED_DIR.parent / "raw" / "population_registry.csv") if (PROCESSED_DIR.parent / "raw" / "population_registry.csv").exists() else pd.DataFrame()
+
+        # Flood alerts stats
+        flood_alerts = pd.DataFrame()
+        ffwc_path = DATA_DIR / "raw" / "ffwc_flood_alerts.csv"
+        if ffwc_path.exists():
+            flood_alerts = pd.read_csv(ffwc_path)
+
+        # Affected population stats
+        affected = read_csv('affected_population.csv', use_processed=True)
 
         avg_score = 0.0
         if not allocation.empty and 'Vulnerability_Score' in allocation.columns:
@@ -309,14 +327,16 @@ def summary():
         donation_summary = _donation_summary_payload()
 
         return jsonify({
-            "total_submissions":    len(volunteer),
-            "verified":             len(verified),
-            "rejected":             len(rejected),
-            "total_victims":        len(verified),
-            "verification_rate":    round(len(verified) / max(len(volunteer), 1) * 100, 1),
-            "avg_score":            round(avg_score, 2),
-            "total_allocated_bdt":  total_allocated,
-            "receipts":             len(receipts),
+            "total_population":      len(population),
+            "flood_alerts_count":    len(flood_alerts),
+            "affected_people":       len(affected),
+            "total_submissions":     len(allocation),
+            "verified":              len(verified),
+            "rejected":              len(rejected),
+            "verification_rate":     round(len(verified) / max(len(affected), 1) * 100, 1),
+            "avg_score":             round(avg_score, 2),
+            "total_allocated_bdt":   total_allocated,
+            "receipts":              len(receipts),
             "simulated_donation_bdt": donation_summary["total_bdt"],
             "simulated_donation_eth": donation_summary["total_eth"],
             "simulated_donation_count": donation_summary["total_count"],
@@ -335,7 +355,7 @@ def victim_lookup():
         return jsonify({"found": False, "error": "NID required"}), 400
 
     try:
-        allocation = read_csv('fund_allocation.csv')
+        allocation = read_csv('fund_allocation.csv', use_processed=True)
         receipts   = read_csv('receipts.csv')
 
         if allocation.empty:
@@ -368,11 +388,14 @@ def victim_lookup():
         house_label = house_map.get(house_val, str(house_val))
 
         # Stage
-        # IMPORTANT: receipts.csv may contain old/demo receipts from previous runs.
-        # Do not mark a victim as Disbursed from CSV alone. The live frontend
-        # confirms actual payment from the current smart contract's isPaid flag.
         v_status = str(r.get('Verification_Status', 'Pending'))
-        stage = "Approved" if v_status == 'Verified' else v_status
+        has_receipt = bool(str(receipt.get('receipt_id', '')).strip())
+        if has_receipt:
+            stage = "Disbursed"
+        elif v_status == 'Verified':
+            stage = "Approved"
+        else:
+            stage = v_status
 
         return jsonify({
             "found":                  True,
@@ -380,14 +403,15 @@ def victim_lookup():
             "nid":                    str(r.get('NID', nid)),
             "name":                   str(r.get('Name', 'Unknown')),
             "upazila":                str(r.get('Upazila', '—')),
+            "district":               str(r.get('District', '—')),
+            "division":               str(r.get('Division', '—')),
+            "flood_severity":         str(r.get('Flood_Severity', '—')),
+            "flood_event_id":         str(r.get('Flood_Event_ID', '—')),
             "mfs_account":            str(r.get('MFS_Account', '—')),
             "verification_status":    v_status,
             "vulnerability_score":    round(float(r.get('Vulnerability_Score', 0)), 2),
             "allocated_fund_bdt":     round(float(r.get('Allocated_Fund_BDT', 0)), 0),
             "traditional_equal_bdt":  round(float(r.get('Traditional_Equal_BDT', 0)), 0),
-            "water_depth_ft":         float(r.get('Water_Depth_ft', 0)),
-            "duration_days":          int(r.get('Duration_Days', 0)),
-            "distance_km":            float(r.get('Distance_km', 0)),
             "house_type":             house_label,
             "poverty_index":          float(r.get('Poverty_Index', 0)),
             "stage":                  stage,
@@ -564,16 +588,17 @@ def simulated_donation():
 
 
 # ============================================================
-#   GET /api/victims  —  All victims list (Admin)
+#   GET /api/victims  —  All affected people list (Admin)
 # ============================================================
 @app.route('/api/victims')
 def all_victims():
     try:
-        df = read_csv('fund_allocation.csv')
+        df = read_csv('fund_allocation.csv', use_processed=True)
         if df.empty:
             return jsonify([])
-        cols = ['Victim_ID', 'NID', 'Name', 'Upazila', 'Vulnerability_Score',
-                'Allocated_Fund_BDT', 'Verification_Status']
+        cols = ['Victim_ID', 'NID', 'Name', 'District', 'Upazila', 'Union',
+                'Flood_Severity', 'Flood_Event_ID', 'Vulnerability_Score',
+                'Allocated_Fund_BDT', 'Priority_Rank']
         cols = [c for c in cols if c in df.columns]
         return jsonify(df[cols].to_dict(orient='records'))
     except Exception as e:
@@ -614,7 +639,7 @@ def weights():
 @app.route('/api/rejected')
 def rejected():
     try:
-        df = read_csv('rejected_entries.csv')
+        df = read_csv('rejected_affected_people.csv', use_processed=True)
         if df.empty:
             return jsonify([])
         return jsonify(df.to_dict(orient='records'))

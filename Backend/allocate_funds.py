@@ -21,22 +21,12 @@ import os
 import sys
 from pathlib import Path
 
-# ============================================================
-# [FIX] পাথ রিসল্ভিং: পাইথনকে প্রজেক্টের রুট এবং Backend ডিরেক্টরি চেনানো
-# ============================================================
-current_file_path = Path(__file__).resolve()
-backend_dir = current_file_path.parent
-project_root = backend_dir.parent
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
 
-# sys.path-এ পাথগুলো যোগ করা যেন 'from Backend import config' কাজ করে
-if str(project_root) not in sys.path:
-    sys.path.insert(0, str(project_root))
-if str(backend_dir) not in sys.path:
-    sys.path.insert(0, str(backend_dir))
-
-# এখন কনফিগারেশন এবং ইউটিলস ইম্পোর্ট করা নিরাপদ
-import config
-from utils.logging_utils import get_logger
+from Backend import config
+from Backend.utils.logging_utils import get_logger
 
 logger = get_logger("allocate_funds")
 
@@ -75,7 +65,7 @@ def allocate_proportional_funds():
         logger.info(f"Scored victims loaded: {len(scored_df)} records")
     except FileNotFoundError:
         logger.error(f"ERROR: File not found → '{SCORED_VICTIMS_PATH}'")
-        logger.info("  Run fuzzy_ahp.py first to generate scored_victims.csv")
+        logger.info("  Run fuzzy_ahp.py first to generate scored_affected_people.csv")
         return
 
     total_score = scored_df['Vulnerability_Score'].sum()

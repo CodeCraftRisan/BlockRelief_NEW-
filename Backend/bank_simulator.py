@@ -3,7 +3,7 @@
   Block-Relief : Dummy Banking Simulator
 ============================================================
   কাজ:
-   - Smart contract থেকে কোনো victim-কে ETH পাঠানো হলে,
+   - Smart contract থেকে কোনো affected beneficiary-কে ETH পাঠানো হলে,
      এই module সেই ETH-কে BDT-তে convert করে bank account-এ
      যোগ করে (CSV-based simulation)।
    - bKash/Nagad-এর real API call করা hardware/license ছাড়া
@@ -16,8 +16,14 @@
 
 import pandas as pd
 from datetime import datetime
+import sys
+from pathlib import Path
 
-import config
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
 
 
 # ---- Cache victim_id -> NID lookup (one-time load) ----
@@ -26,7 +32,7 @@ _victim_phone_map = None
 
 
 def _load_victim_lookup():
-    """fund_allocation.csv থেকে Victim_ID → (NID, Phone) mapping তৈরি করো"""
+    """blockchain_registration_input.csv থেকে Victim_ID → (NID, Phone) mapping তৈরি করো"""
     global _victim_nid_map, _victim_phone_map
     if _victim_nid_map is not None:
         return
@@ -85,7 +91,7 @@ def credit_victim(victim_id: int, eth_amount_wei: int) -> dict:
     # Lookup NID from victim_id
     nid = _victim_nid_map.get(victim_id)
     if nid is None:
-        raise ValueError(f"Victim_ID {victim_id} not found in fund_allocation.csv")
+        raise ValueError(f"Victim_ID {victim_id} not found in blockchain_registration_input.csv")
 
     # Wei → ETH → BDT
     eth_amount = eth_amount_wei / 10**18

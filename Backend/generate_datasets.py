@@ -4,10 +4,12 @@ import os
 import sys
 from pathlib import Path
 
-# Add script directory to sys.path to resolve config import from any working directory
-sys.path.append(str(Path(__file__).resolve().parent))
-import config
-from utils.logging_utils import get_logger
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
+from Backend.utils.logging_utils import get_logger
 
 logger = get_logger("generate_datasets")
 
@@ -17,6 +19,9 @@ def generate_large_scale_datasets(num_victims=100, num_volunteers=110):
     1. National_ID_Database.csv (Trusted Baseline Source)
     2. volunteer_input.csv (Field Data with intentional errors for anti-fraud testing)
     3. bank_accounts.csv (Dummy E-Banking accounts)
+
+    Note: The new population-based pipeline uses scripts/create_population_registry.py
+    and scripts/create_ffwc_flood_alerts.py instead of this legacy generator.
     """
     logger.info(f"Generating large-scale datasets for {num_victims} victims...")
     

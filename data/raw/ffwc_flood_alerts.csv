@@ -1,0 +1,3 @@
+Alert_ID,Source,Station_ID,Station_Name,River,Division,District,Upazila,Union,Alert_Time,Water_Level_m,Danger_Level_m,Water_Above_Danger_cm,Trend,Forecast_24h,Forecast_48h,Alert_Status,Flood_Severity
+FLOOD-2026-001,FFWC_DEMO_SNAPSHOT,SW266,Kanaighat,Surma,Sylhet,Sylhet,Kanaighat,Paschim Dighirpar,2026-07-09 09:00:00,12.2,10.9,130,Rising,12.5,12.7,Danger,High
+FLOOD-2026-002,FFWC_DEMO_SNAPSHOT,SW175,Chilmari,Brahmaputra,Rangpur,Kurigram,Chilmari,Ramna,2026-07-09 09:00:00,18.4,18.1,30,Rising,18.6,18.75,Danger,Medium

@@ -45,7 +45,7 @@ def _extract_allocated_wei(row: pd.Series) -> int:
         return int(round(float(row[config.COL_ALLOCATED_ETH]) * config.WEI_PER_ETH))
     if config.COL_ALLOCATED in row and pd.notna(row[config.COL_ALLOCATED]):
         return int(round(float(row[config.COL_ALLOCATED]) * config.BDT_TO_WEI))
-    raise ValueError("No allocation amount column found in fund_allocation.csv")
+    raise ValueError("No allocation amount column found in blockchain_registration_input.csv")
 
 def main(allocation_csv: str | Path | None = None) -> pd.DataFrame:
     _require_web3()
@@ -53,7 +53,7 @@ def main(allocation_csv: str | Path | None = None) -> pd.DataFrame:
     config.require_non_empty("ADMIN_PRIVATE_KEY", config.ADMIN_PRIVATE_KEY)
     config.require_non_empty("HASH_SECRET", config.HASH_SECRET)
 
-    allocation_csv = Path(allocation_csv or config.ALLOCATION_CSV)
+    allocation_csv = Path(allocation_csv or config.BLOCKCHAIN_INPUT_CSV)
     df = load_csv_safely(
         allocation_csv,
         [config.COL_VICTIM_ID, config.COL_NID, config.COL_NAME, config.COL_SCORE],

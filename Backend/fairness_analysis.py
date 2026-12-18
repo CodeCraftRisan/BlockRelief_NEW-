@@ -25,8 +25,11 @@ import matplotlib.patches as mpatches
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parent))
-import config
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
 
 # --- Output paths ---
 OUTPUT_CSV = config.DATA_DIR / 'fairness_analysis_results.csv'
@@ -86,7 +89,7 @@ def run_fairness_analysis():
     # ---- Load data ----
     try:
         df = pd.read_csv(config.ALLOCATION_CSV)
-        print(f"Loaded: {len(df)} victims from '{config.ALLOCATION_CSV}'")
+        print(f"Loaded: {len(df)} affected people from '{config.ALLOCATION_CSV}'")
     except FileNotFoundError:
         print(f"ERROR: '{config.ALLOCATION_CSV}' not found.")
         print("  Run allocate_funds.py first.")

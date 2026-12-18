@@ -24,10 +24,12 @@ import matplotlib.pyplot as plt
 import sys
 from pathlib import Path
 
-# Add script directory to sys.path
-sys.path.append(str(Path(__file__).resolve().parent))
-import config
-from utils.logging_utils import get_logger
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
+from Backend.utils.logging_utils import get_logger
 
 logger = get_logger("outcome_report")
 
@@ -60,7 +62,7 @@ def generate_report():
     # 1. Load fund allocation CSV
     try:
         df = pd.read_csv(ALLOCATION_CSV)
-        logger.info(f"Loaded: {len(df)} victims from '{ALLOCATION_CSV}'")
+        logger.info(f"Loaded: {len(df)} affected people from '{ALLOCATION_CSV}'")
     except FileNotFoundError:
         logger.error(f"ERROR: '{ALLOCATION_CSV}' not found. Run allocate_funds.py first.")
         return False

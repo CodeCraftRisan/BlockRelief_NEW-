@@ -14,8 +14,14 @@ import hashlib
 import json
 from datetime import datetime
 import pandas as pd
+import sys
+from pathlib import Path
 
-import config
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
 
 
 def _next_receipt_id() -> str:

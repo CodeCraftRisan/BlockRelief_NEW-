@@ -17,6 +17,8 @@ load_dotenv(ENV_PATH)
 # Paths
 # -------------------------------------------------------------------
 DATA_DIR = BASE_DIR / "data"
+RAW_DATA_DIR = DATA_DIR / "raw"
+PROCESSED_DATA_DIR = DATA_DIR / "processed"
 CONTRACT_DIR = BASE_DIR / "contracts"
 FRONTEND_DIR = BASE_DIR / "frontend"
 REPORTS_DIR = BASE_DIR / "reports"
@@ -25,7 +27,7 @@ RECEIPT_DIR = DATA_DIR / "receipts"
 PIPELINE_LOG = DATA_DIR / "pipeline.log"
 EVENT_STATE_FILE = DATA_DIR / "event_listener_state.json"
 
-for path in (DATA_DIR, CONTRACT_DIR, REPORTS_DIR, RECEIPT_DIR, TESTS_DIR):
+for path in (DATA_DIR, RAW_DATA_DIR, PROCESSED_DATA_DIR, CONTRACT_DIR, REPORTS_DIR, RECEIPT_DIR, TESTS_DIR):
     path.mkdir(parents=True, exist_ok=True)
 
 # -------------------------------------------------------------------
@@ -83,15 +85,21 @@ HASH_SECRET = os.getenv("HASH_SECRET", "")
 HASH_SALT = HASH_SECRET  # backward-compatible alias
 
 # -------------------------------------------------------------------
-# Data files
+# Data files (new population-based pipeline)
 # -------------------------------------------------------------------
+POPULATION_REGISTRY_CSV = RAW_DATA_DIR / "population_registry.csv"
+FFWC_FLOOD_ALERTS_CSV = RAW_DATA_DIR / "ffwc_flood_alerts.csv"
+AFFECTED_POPULATION_CSV = PROCESSED_DATA_DIR / "affected_population.csv"
+VERIFIED_CSV = PROCESSED_DATA_DIR / "verified_affected_people.csv"
+REJECTED_CSV = PROCESSED_DATA_DIR / "rejected_affected_people.csv"
+SCORED_CSV = PROCESSED_DATA_DIR / "scored_affected_people.csv"
+ALLOCATION_CSV = PROCESSED_DATA_DIR / "fund_allocation.csv"
+BLOCKCHAIN_INPUT_CSV = PROCESSED_DATA_DIR / "blockchain_registration_input.csv"
+
+# Legacy data files (kept for backward compatibility)
 NID_DB_CSV = DATA_DIR / "National_ID_Database.csv"
 VOLUNTEER_CSV = DATA_DIR / "volunteer_input.csv"
-VERIFIED_CSV = DATA_DIR / "verified_victims.csv"
-REJECTED_CSV = DATA_DIR / "rejected_entries.csv"
 WEIGHTS_CSV = DATA_DIR / "fuzzy_ahp_weights.csv"
-SCORED_CSV = DATA_DIR / "scored_victims.csv"
-ALLOCATION_CSV = DATA_DIR / "fund_allocation.csv"
 REGISTRATION_CSV = DATA_DIR / "registration_log.csv"
 BANK_ACCOUNTS_CSV = DATA_DIR / "bank_accounts.csv"
 RECEIPTS_CSV = DATA_DIR / "receipts.csv"

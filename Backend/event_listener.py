@@ -21,12 +21,22 @@
 
 import json
 import time
-from web3 import Web3
+import sys
+from pathlib import Path
 
-import config
-import bank_simulator
-import receipt_manager
-import sms_alert
+try:
+    from web3 import Web3
+except ImportError:
+    Web3 = None
+
+_root = Path(__file__).resolve().parent.parent
+if str(_root) not in sys.path:
+    sys.path.insert(0, str(_root))
+
+from Backend import config
+from Backend import bank_simulator
+from Backend import receipt_manager
+from Backend import sms_alert
 
 
 # ============================================================
