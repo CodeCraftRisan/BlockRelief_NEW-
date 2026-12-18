@@ -198,7 +198,7 @@ Key API routes include:
 
 ## Smart Contract
 
-The main contract is [`contracts/FloodRelief.sol`](contracts/FloodReliff.sol).
+The main contract is [`contracts/FloodRelief.sol`](contracts/FloodRelief.sol).
 
 It provides:
 
@@ -308,4 +308,4 @@ Contributions are welcome.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is presented as an MIT-licensed project.
